@@ -53,7 +53,7 @@ export const projects: Project[] = [
     status: 'In active development · playable in the browser',
     tech: ['JavaScript', 'Three.js', 'Node.js', 'Socket.IO', 'HTML', 'CSS'],
     features: ['Online races for 1–5 players', '6 vehicles and 6 characters', '8 tracks plus a battle arena', 'Dynamic weather and time of day', 'Keyboard, gamepad and touch controls'],
-    url: 'https://achota-drives.onrender.com/',
+    url: 'https://achota-drives-1.onrender.com/',
     urlLabel: 'Play in browser',
     featured: true,
     screenshots: [
