@@ -1,0 +1,83 @@
+// =====================================================================
+//  EDIT THIS FILE to update the website. No other code needs to change.
+//  Images live in /public/images (see README: "Replacing your photo").
+// =====================================================================
+
+export const person = {
+  name: 'Krishna Sapkota',
+  display: 'KRISHNA SAPKOTA',
+  initials: 'KS',
+  age: 19,
+  tagline: ['Student', 'Creator', 'Entrepreneur'],
+  roles: ['Game Developer', 'Software Developer', 'Web Developer', 'Content Creator', 'Student'],
+  statement: 'Turning imagination into digital reality.',
+  support: 'Exploring technology, creating digital experiences, and building ideas into reality.',
+  philosophy: 'Imagine it. Build it. Make it real.',
+  about:
+    "I'm Krishna Sapkota, a creative individual passionate about technology, game development, software development, and digital innovation. I love using AI-powered tools to transform ideas into real games, websites, applications, and other digital experiences. I'm self-taught, continuously learning, experimenting, and building things that bring my imagination to life.",
+  identity: 'A creative individual who combines imagination, technology, and AI to build digital experiences.',
+  interests: ['Game development', 'Web design', 'AI-assisted creation', 'Realistic 3D in Godot 4', 'Digital content'],
+  photo: 'images/portrait.webp', // replace the file in /public/images (keep the name) or change this path
+  photoAlt: 'Krishna Sapkota in a cap and dark shirt, looking to the side',
+  email: 'sapkotakrishna005@gmail.com',
+}
+
+// Social links: paste your real profile URLs. Links left empty ('') are hidden automatically.
+export const socials: { name: 'YouTube' | 'Instagram' | 'Facebook' | 'GitHub'; url: string }[] = [
+  { name: 'YouTube', url: '' },
+  { name: 'Instagram', url: '' },
+  { name: 'Facebook', url: '' },
+  { name: 'GitHub', url: '' },
+]
+
+export const areas = [
+  { n: '01', title: 'Game Development', text: 'Creating interactive gaming experiences and exploring game mechanics, environments, multiplayer systems, and digital entertainment.' },
+  { n: '02', title: 'Software Development', text: 'Building software concepts and experimenting with technology and AI-assisted development.' },
+  { n: '03', title: 'Web Development', text: 'Creating modern websites, interactive interfaces, and digital experiences.' },
+  { n: '04', title: 'Content Creation', text: 'Creating digital content and developing online communities.' },
+  { n: '05', title: 'Creative Technology', text: 'Exploring innovative tools and technologies to transform ideas into real projects.' },
+]
+
+// Projects: add another object to this list to show a new project. "featured" gets the cinematic layout.
+export type Project = {
+  id: string; title: string; category: string; description: string; status: string;
+  tech: string[]; features: string[]; url?: string; urlLabel?: string; featured?: boolean;
+  screenshots: { src: string; caption: string }[];
+}
+export const projects: Project[] = [
+  {
+    id: 'achota-drives',
+    title: 'ACHOTA DRIVES',
+    category: 'Multiplayer Racing Game',
+    description: 'An ambitious multiplayer racing game project featuring different vehicles, racing environments, competitive gameplay, and online multiplayer experiences.',
+    status: 'In active development · playable in the browser',
+    tech: ['JavaScript', 'Three.js', 'Node.js', 'Socket.IO', 'HTML', 'CSS'],
+    features: ['Online races for 1–5 players', '6 vehicles and 6 characters', '8 tracks plus a battle arena', 'Dynamic weather and time of day', 'Keyboard, gamepad and touch controls'],
+    url: 'https://achota-drives.onrender.com/',
+    urlLabel: 'Play in browser',
+    featured: true,
+    screenshots: [
+      { src: 'images/achota-mountain.webp', caption: 'Mountain Rush — in-game capture' },
+      { src: 'images/achota-neon-rain.webp', caption: 'Neon City in heavy rain — in-game capture' },
+      { src: 'images/achota-sunset.webp', caption: 'Sunset Coast — in-game capture' },
+    ],
+  },
+]
+
+// Tools: add a name to any group. No skill levels on purpose: these are tools I work with and explore.
+export const skills = [
+  { group: 'Development', items: ['JavaScript', 'HTML', 'CSS'] },
+  { group: 'Software & tools', items: ['Visual Studio Code', 'GitHub', 'Godot'] },
+  { group: 'AI tools', items: ['Claude AI', 'ChatGPT'] },
+]
+
+export const process = [
+  { n: '01', title: 'Imagine', text: 'Every project starts with an idea.' },
+  { n: '02', title: 'Explore', text: 'Research possibilities and technologies.' },
+  { n: '03', title: 'Create', text: 'Turn concepts into real projects.' },
+  { n: '04', title: 'Experiment', text: 'Test, learn, and improve.' },
+  { n: '05', title: 'Build', text: 'Transform experiments into complete digital experiences.' },
+]
+
+// Achievements: add real milestones here, e.g. { year: '2027', title: 'Game jam winner', text: '...' }.
+export const achievements: { year: string; title: string; text: string }[] = []
