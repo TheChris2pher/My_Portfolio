@@ -73,7 +73,7 @@ ${scene ? `<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/thr
 }
 
 const card = (g, root) => `<a class="card tilt rv" data-tilt="8" href="${root}games/${g.slug}/index.html" style="--acc:${g.accent}">
-<span class="tw art" aria-hidden="true"><span class="ico">${g.icon || '🎮'}</span><span class="nm">${esc(g.title)}</span><span class="glare"></span></span>
+${g.thumb ? `<span class="tw"><img class="thumb" src="${root}assets/img/${g.thumb}" alt="${esc(g.title)} poster" width="1280" height="720" loading="lazy"><span class="glare" aria-hidden="true"></span></span>` : `<span class="tw art" aria-hidden="true"><span class="ico">${g.icon || '🎮'}</span><span class="nm">${esc(g.title)}</span><span class="glare"></span></span>`}
 <div class="body"><div class="tags">${g.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>
 <h3>${esc(g.title)}</h3><p>${esc(g.short)}</p><span class="btn">▶ Play now</span></div></a>`;
 
@@ -142,7 +142,7 @@ ${adUnit('bottom')}
 <aside class="side" aria-label="More games"><div class="sticky">
 ${adUnit('side')}
 <h2 style="font-size:1.1rem;margin:0">More games</h2>
-${others.map((o) => `<a class="mini" href="${root}games/${o.slug}/index.html" style="--acc:${o.accent}"><span class="mart" aria-hidden="true">${o.icon || '🎮'}</span><span><b>${esc(o.title)}</b><small>${esc(o.genre)}</small></span></a>`).join('\n')}
+${others.map((o) => `<a class="mini" href="${root}games/${o.slug}/index.html" style="--acc:${o.accent}">${o.thumb ? `<img src="${root}assets/img/${o.thumb}" alt="" width="1280" height="720" loading="lazy">` : `<span class="mart" aria-hidden="true">${o.icon || '🎮'}</span>`}<span><b>${esc(o.title)}</b><small>${esc(o.genre)}</small></span></a>`).join('\n')}
 ${others.length ? '' : '<p class="pill">More games coming soon</p>'}
 </div></aside>
 </div></div>`;
