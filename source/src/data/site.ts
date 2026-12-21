@@ -41,7 +41,7 @@ export const areas = [
 // Projects: add another object to this list to show a new project. "featured" gets the cinematic layout.
 export type Project = {
   id: string; title: string; category: string; description: string; status: string;
-  tech: string[]; features: string[]; url?: string; urlLabel?: string; featured?: boolean;
+  tech: string[]; features: string[]; url?: string; urlLabel?: string; featured?: boolean; accent?: string;
   screenshots: { src: string; caption: string }[];
 }
 export const projects: Project[] = [
@@ -60,6 +60,25 @@ export const projects: Project[] = [
       { src: 'images/achota-mountain.webp', caption: 'Mountain Rush — in-game capture' },
       { src: 'images/achota-neon-rain.webp', caption: 'Neon City in heavy rain — in-game capture' },
       { src: 'images/achota-sunset.webp', caption: 'Sunset Coast — in-game capture' },
+    ],
+  },
+  {
+    id: 'quizrush',
+    title: 'QUIZ RUSH',
+    category: 'Multiplayer Trivia Game',
+    description: 'A real-time multiplayer trivia game where friends join a room with a code and race to answer 20 questions. Speed and streaks earn bonus points, with live rankings after every round.',
+    status: 'Live · playable in the browser',
+    tech: ['JavaScript', 'Node.js', 'HTML', 'CSS'],
+    features: ['Rooms for 1–12 players with a share code', '19 categories, 1,900+ questions', 'Speed and streak bonus scoring', 'Live leaderboard and instant rematch', 'Solo practice mode', 'Mobile and desktop layouts'],
+    url: 'https://quizrush-o9hg.onrender.com/',
+    urlLabel: 'Play in browser',
+    featured: true,
+    accent: '#57e7de',
+    screenshots: [
+      { src: 'images/quizrush-question.webp', caption: 'Live round with leaderboard — in-game capture' },
+      { src: 'images/quizrush-reveal.webp', caption: 'Answer reveal and points — in-game capture' },
+      { src: 'images/quizrush-lobby.webp', caption: 'Room lobby with share code — in-game capture' },
+      { src: 'images/quizrush-home.webp', caption: 'Home screen: host or join — in-game capture' },
     ],
   },
 ]

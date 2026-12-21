@@ -9,28 +9,30 @@ const CarScene = lazy(() => import('./3d/CarScene'))
 
 function Featured({ p }: { p: Project }) {
   const [ref, inView] = useInView<HTMLDivElement>(), [shot, setShot] = useState(0)
+  const car = p.id === 'achota-drives', accent = p.accent ?? '#ff5a1f', words = p.title.split(' ')
   return (
     <article aria-labelledby={`${p.id}-h`}>
       {/* Cinematic stage: original 3D promotional render */}
       <div ref={ref} className="relative h-[78svh] min-h-[520px] overflow-hidden rounded-[32px]" style={{ background: '#070606', border: '1px solid var(--line)' }}>
-        {hasWebGL() && inView && <Suspense fallback={null}><CarScene live={inView} /></Suspense>}
+        {car ? (hasWebGL() && inView && <Suspense fallback={null}><CarScene live={inView} /></Suspense>)
+          : p.screenshots[0] && <img src={p.screenshots[0].src} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" style={{ opacity: .5 }} />}
         <div className="pointer-events-none absolute inset-0" style={{ background: 'linear-gradient(180deg,rgba(7,6,6,.85) 0%,transparent 30%,transparent 55%,rgba(7,6,6,.95) 100%)' }} />
         <div className="absolute left-5 top-5 right-5 flex flex-wrap items-center justify-between gap-3 sm:left-8 sm:top-8 sm:right-8">
-          <span className="label" style={{ color: '#ff7a45' }}>Featured project · {p.category}</span>
+          <span className="label" style={{ color: car ? '#ff7a45' : accent }}>Featured project · {p.category}</span>
           <span className="label flex items-center gap-2" style={{ color: '#e5e5e5' }}><Circle size={8} fill="#4ade80" color="#4ade80" />{p.status}</span>
         </div>
         <div className="absolute bottom-6 left-5 right-5 sm:bottom-10 sm:left-8 sm:right-8">
           <motion.h3 id={`${p.id}-h`} initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 1, ease: [.2, .8, .2, 1] }}
             className="m-0" style={{ font: '700 clamp(3rem,11vw,10rem)/.82 var(--o)', letterSpacing: '-.02em', color: '#fff' }}>
-            ACHOTA<br /><span style={{ WebkitTextStroke: '1.5px #ff5a1f', color: 'transparent' }}>DRIVES</span>
+            {words.slice(0, -1).join(' ')}<br /><span style={{ WebkitTextStroke: `1.5px ${accent}`, color: 'transparent' }}>{words[words.length - 1]}</span>
           </motion.h3>
-          <p className="label mt-4 mb-0" style={{ color: 'rgba(255,255,255,.55)', fontSize: '.6rem' }}>Promotional 3D render — not gameplay footage</p>
+          <p className="label mt-4 mb-0" style={{ color: 'rgba(255,255,255,.55)', fontSize: '.6rem' }}>{car ? 'Promotional 3D render — not gameplay footage' : 'Real in-game capture'}</p>
         </div>
       </div>
       <div className="mt-10 grid gap-10 lg:grid-cols-[1.2fr_1fr]">
         <Reveal>
           <p className="m-0" style={{ font: '500 clamp(1.25rem,2vw,1.7rem)/1.4 var(--h)', color: 'var(--hi)' }}>{p.description}</p>
-          <ul className="mt-8 mb-0 grid list-none gap-3 p-0 sm:grid-cols-2">{p.features.map(f => <li key={f} className="flex items-start gap-3"><span className="mt-[.6em] h-px w-5 shrink-0" style={{ background: '#ff5a1f' }} />{f}</li>)}</ul>
+          <ul className="mt-8 mb-0 grid list-none gap-3 p-0 sm:grid-cols-2">{p.features.map(f => <li key={f} className="flex items-start gap-3"><span className="mt-[.6em] h-px w-5 shrink-0" style={{ background: accent }} />{f}</li>)}</ul>
           {p.url && <a href={p.url} target="_blank" rel="noopener noreferrer" className="btn btn-solid mt-10">{p.urlLabel ?? 'View project'} <ArrowUpRight size={16} /></a>}
         </Reveal>
         <Reveal delay={.1}>
@@ -44,7 +46,7 @@ function Featured({ p }: { p: Project }) {
       </div>
       {p.screenshots.length > 0 && (
         <Reveal className="mt-16">
-          <p className="label mb-4">Real in-game captures (development build)</p>
+          <p className="label mb-4">{car ? 'Real in-game captures (development build)' : 'Real in-game captures'}</p>
           <figure className="m-0">
             <div className="relative aspect-video overflow-hidden rounded-[24px]" style={{ border: '1px solid var(--line)' }}>
               {p.screenshots.map((s, i) => <img key={s.src} src={s.src} alt={s.caption} loading="lazy" decoding="async" width={1280} height={720}
