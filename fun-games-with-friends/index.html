@@ -16,6 +16,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#07081a">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/site.css">
 <!-- AdSense: set "client" in content/site.json and run node build.mjs -->
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Fun Games With Friends","url":"https://thechris2pher.github.io/My_Portfolio/fun-games-with-friends/","description":"Fun Games With Friends: free browser games by Krishna Sapkota. Race in ACHOTA DRIVES, battle your friends in QuizRush multiplayer trivia. No download, no sign-up."}</script>
@@ -30,33 +32,69 @@
 <a href="contact.html">Contact</a>
 </nav></div></header>
 <main id="main">
-<section class="hero wrap">
+<section class="hero3d">
+<canvas class="scene3d" aria-hidden="true"></canvas>
+<div class="shade" aria-hidden="true"></div>
+<div class="wrap hin">
 <span class="kicker">Free · No download · No sign-up</span>
-<h1>Fun Games <em>With Friends</em></h1>
-<p>Free browser games to play with your friends. Race through neon cities, battle your friends in live trivia, and play right in your browser on a phone or computer.</p>
-<div class="pills"><span class="pill">🎮 2 games</span><span class="pill">👥 Multiplayer</span><span class="pill">📱 Phone & computer</span></div>
+<h1><span class="w1">Fun Games</span><span class="w2">With Friends</span></h1>
+<p>Free browser games to play with your friends. Race through neon cities, battle in live trivia, and play right in your browser on any phone or computer.</p>
+<div class="ctas"><a class="btn big" href="#games">▶ Start playing</a><a class="btn ghost big" href="games/quizrush/index.html">👥 Play with friends</a></div>
+<div class="float"><span>🎮 2 games</span><span>👥 Multiplayer rooms</span><span>📱 Phone &amp; computer</span></div>
+</div>
+<a class="cue" href="#games" aria-label="Scroll to games"><span></span></a>
 </section>
+<div class="marq" aria-hidden="true"><div><span>3D</span><span>Racing</span><span>Car combat</span><span>Multiplayer</span><span>Trivia</span><span>Quiz</span><span>Party</span><span>Free</span><span>No download</span><span>Play with friends</span><span>3D</span><span>Racing</span><span>Car combat</span><span>Multiplayer</span><span>Trivia</span><span>Quiz</span><span>Party</span><span>Free</span><span>No download</span><span>Play with friends</span><span>3D</span><span>Racing</span><span>Car combat</span><span>Multiplayer</span><span>Trivia</span><span>Quiz</span><span>Party</span><span>Free</span><span>No download</span><span>Play with friends</span></div></div>
 <div class="wrap"></div>
 <section class="sec wrap" id="games" aria-labelledby="games-h">
-<h2 id="games-h">All games</h2>
-<div class="grid"><a class="card" href="games/achota-drives/index.html" style="--acc:#ff6a2b">
+<h2 class="big-h rv" id="games-h">Pick a game. <em>Bring your friends.</em></h2>
+<div class="spots"><article class="spot rv" style="--acc:#ff6a2b">
+<a class="stack tilt" data-tilt="14" href="games/achota-drives/index.html" aria-label="Play ACHOTA DRIVES">
+<img class="l3" src="assets/img/achota-mountain.webp" alt="" width="1280" height="720" loading="lazy">
+<img class="l2" src="assets/img/achota-sunset.webp" alt="" width="1280" height="720" loading="lazy">
+<img class="l1" src="assets/img/achota-cover.webp" alt="ACHOTA DRIVES gameplay" width="1280" height="720" loading="lazy">
+<span class="glare" aria-hidden="true"></span><span class="playdot" aria-hidden="true">▶</span></a>
+<div class="info"><span class="genre">Racing</span>
+<h3>ACHOTA DRIVES</h3><p>Arcade 3D racing with drifts, nitro and car combat on 8 tracks, from sunset beaches to neon city streets.</p>
+<ul class="chips"><li>Online races for 1–5 players</li><li>6 vehicles and 6 characters</li><li>8 tracks plus a battle arena</li><li>Dynamic weather and time of day</li></ul>
+<a class="btn" href="games/achota-drives/index.html">▶ Play ACHOTA DRIVES</a></div></article>
+<article class="spot rv flip" style="--acc:#57e7de">
+<a class="stack tilt" data-tilt="14" href="games/quizrush/index.html" aria-label="Play QuizRush">
+<img class="l3" src="assets/img/quizrush-reveal.webp" alt="" width="1280" height="720" loading="lazy">
+<img class="l2" src="assets/img/quizrush-question.webp" alt="" width="1280" height="720" loading="lazy">
+<img class="l1" src="assets/img/quizrush-question.webp" alt="QuizRush gameplay" width="1280" height="720" loading="lazy">
+<span class="glare" aria-hidden="true"></span><span class="playdot" aria-hidden="true">▶</span></a>
+<div class="info"><span class="genre">Trivia</span>
+<h3>QuizRush</h3><p>Real-time multiplayer trivia. Create a room, share the code and race your friends through 20 questions.</p>
+<ul class="chips"><li>Rooms for 1–12 players with a share code</li><li>19 categories, 1,900+ questions</li><li>Speed and streak bonus points</li><li>Live leaderboard and instant rematch</li></ul>
+<a class="btn" href="games/quizrush/index.html">▶ Play QuizRush</a></div></article></div>
+</section>
+<section class="stats wrap rv" aria-label="Numbers">
+<div><b data-count="1900" data-suffix="+">1,900+</b><span>trivia questions</span></div>
+<div><b data-count="12">12</b><span>players in one room</span></div>
+<div><b data-count="9">9</b><span>race tracks and arenas</span></div>
+<div><b data-count="0">0</b><span>downloads needed</span></div>
+</section>
+<section class="sec wrap" aria-labelledby="all-h">
+<h2 class="rv" id="all-h">All games</h2>
+<div class="grid"><a class="card tilt rv" data-tilt="8" href="games/achota-drives/index.html" style="--acc:#ff6a2b">
 <img class="thumb" src="assets/img/achota-cover.webp" alt="ACHOTA DRIVES gameplay" width="1280" height="720" loading="lazy">
 <div class="body"><div class="tags"><span class="tag">3D</span><span class="tag">Racing</span><span class="tag">Car combat</span><span class="tag">Multiplayer</span></div>
 <h3>ACHOTA DRIVES</h3><p>Arcade 3D racing with drifts, nitro and car combat on 8 tracks, from sunset beaches to neon city streets.</p><span class="btn">▶ Play now</span></div></a>
-<a class="card" href="games/quizrush/index.html" style="--acc:#57e7de">
+<a class="card tilt rv" data-tilt="8" href="games/quizrush/index.html" style="--acc:#57e7de">
 <img class="thumb" src="assets/img/quizrush-question.webp" alt="QuizRush gameplay" width="1280" height="720" loading="lazy">
 <div class="body"><div class="tags"><span class="tag">Multiplayer</span><span class="tag">Trivia</span><span class="tag">Quiz</span><span class="tag">Party</span></div>
 <h3>QuizRush</h3><p>Real-time multiplayer trivia. Create a room, share the code and race your friends through 20 questions.</p><span class="btn">▶ Play now</span></div></a>
-<div class="card soon"><p><b style="color:var(--tx)">More games coming soon</b><br>New games are added here as they are made.</p></div></div>
+<div class="card soon rv"><p><b style="color:var(--tx)">More games coming soon</b><br>New games are added here as they are made.</p></div></div>
 </section>
 <section class="sec wrap" aria-labelledby="how-h">
-<div class="panel"><h2 id="how-h">How to play with friends</h2>
-<div class="cols"><ul class="list" style="--acc:var(--a)">
-<li>Open a game and press Play. Every game runs in your browser, so there is nothing to install.</li>
-<li>In multiplayer games, one player creates a room and shares the room code. Friends type the code on their own phone or computer to join.</li>
-<li>No friends online? Most games have a solo or AI mode so you can practise first.</li></ul>
-<div><p>Fun Games With Friends is a small home for games made by Krishna Sapkota, a self-taught game developer from Nepal. Each game page has the controls, tips and screenshots, so you know what to expect before you press Play.</p>
-<a class="btn ghost" href="about.html">About the creator</a></div></div></div>
+<h2 class="rv" id="how-h">How to play with friends</h2>
+<div class="steps">
+<div class="step tilt rv" data-tilt="8"><i>1</i><h3>Open a game</h3><p>Pick a game and press Play. It runs in your browser, so there is nothing to install.</p></div>
+<div class="step tilt rv" data-tilt="8"><i>2</i><h3>Share the code</h3><p>In multiplayer games one player creates a room and sends the room code to friends.</p></div>
+<div class="step tilt rv" data-tilt="8"><i>3</i><h3>Play together</h3><p>Friends join from their own phone or computer. No friends online? Try solo or AI mode.</p></div>
+</div>
+<div class="panel rv"><p style="margin:0">Fun Games With Friends is a small home for games made by Krishna Sapkota, a self-taught game developer from Nepal. Each game page has the controls, tips and screenshots, so you know what to expect before you press Play. <a href="about.html">About the creator →</a></p></div>
 </section>
 <div class="wrap"></div>
 </main>
@@ -64,6 +102,8 @@
 <span>© 2026 Fun Games With Friends · Games made by Krishna Sapkota</span>
 <nav aria-label="Footer"><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a></nav>
 </div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+<script src="assets/js/scene.js" defer></script>
 <script src="assets/js/site.js" defer></script>
 </body>
 </html>

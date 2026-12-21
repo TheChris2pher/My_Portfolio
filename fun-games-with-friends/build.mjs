@@ -19,7 +19,7 @@ function adUnit(name, root) {
   return `<div class="ad"><span class="lbl">Advertisement</span><ins class="adsbygoogle" ${size} data-ad-client="${esc(client)}" data-ad-slot="${esc(slot)}"></ins></div>`;
 }
 
-function page({ root, path, title, desc, image, body, current, jsonld }) {
+function page({ root, path, title, desc, image, body, current, jsonld, scene }) {
   const canonical = base + path;
   const og = image ? base + 'assets/img/' + image : base + 'assets/img/' + games[0].og;
   return `<!doctype html>
@@ -40,6 +40,8 @@ function page({ root, path, title, desc, image, body, current, jsonld }) {
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#07081a">
 <link rel="icon" href="${root}favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="${root}assets/css/site.css">
 ${client ? `<meta name="google-adsense-account" content="${esc(client)}">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${esc(client)}" crossorigin="anonymous"></script>` : '<!-- AdSense: set "client" in content/site.json and run node build.mjs -->'}
@@ -61,44 +63,74 @@ ${body}
 <span>© ${year} ${esc(site.name)} · Games made by ${esc(site.owner)}</span>
 <nav aria-label="Footer"><a href="${root}about.html">About</a><a href="${root}contact.html">Contact</a><a href="${root}privacy.html">Privacy Policy</a><a href="${root}terms.html">Terms of Use</a></nav>
 </div></footer>
-<script src="${root}assets/js/site.js" defer></script>
+${scene ? `<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+<script src="${root}assets/js/scene.js" defer></script>
+` : ''}<script src="${root}assets/js/site.js" defer></script>
 </body>
 </html>
 `;
 }
 
-const card = (g, root) => `<a class="card" href="${root}games/${g.slug}/index.html" style="--acc:${g.accent}">
+const card = (g, root) => `<a class="card tilt rv" data-tilt="8" href="${root}games/${g.slug}/index.html" style="--acc:${g.accent}">
 <img class="thumb" src="${root}assets/img/${g.cover}" alt="${esc(g.title)} gameplay" width="1280" height="720" loading="lazy">
 <div class="body"><div class="tags">${g.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>
 <h3>${esc(g.title)}</h3><p>${esc(g.short)}</p><span class="btn">▶ Play now</span></div></a>`;
 
 // ---------- home ----------
-const home = `<section class="hero wrap">
+const marquee = [...new Set(games.flatMap((g) => g.tags)), 'Free', 'No download', 'Play with friends'];
+const spot = (g, i) => `<article class="spot rv${i % 2 ? ' flip' : ''}" style="--acc:${g.accent}">
+<a class="stack tilt" data-tilt="14" href="games/${g.slug}/index.html" aria-label="Play ${esc(g.title)}">
+<img class="l3" src="assets/img/${g.screenshots[1]?.[0] || g.cover}" alt="" width="1280" height="720" loading="lazy">
+<img class="l2" src="assets/img/${g.screenshots[0]?.[0] || g.cover}" alt="" width="1280" height="720" loading="lazy">
+<img class="l1" src="assets/img/${g.cover}" alt="${esc(g.title)} gameplay" width="1280" height="720" loading="lazy">
+<span class="glare" aria-hidden="true"></span><span class="playdot" aria-hidden="true">▶</span></a>
+<div class="info"><span class="genre">${esc(g.genre)}</span>
+<h3>${esc(g.title)}</h3><p>${esc(g.short)}</p>
+<ul class="chips">${g.features.slice(0, 4).map((f) => `<li>${esc(f)}</li>`).join('')}</ul>
+<a class="btn" href="games/${g.slug}/index.html">▶ Play ${esc(g.title)}</a></div></article>`;
+const home = `<section class="hero3d">
+<canvas class="scene3d" aria-hidden="true"></canvas>
+<div class="shade" aria-hidden="true"></div>
+<div class="wrap hin">
 <span class="kicker">Free · No download · No sign-up</span>
-<h1>Fun Games <em>With Friends</em></h1>
-<p>${esc(site.tagline)}. Race through neon cities, battle your friends in live trivia, and play right in your browser on a phone or computer.</p>
-<div class="pills"><span class="pill">🎮 ${games.length} games</span><span class="pill">👥 Multiplayer</span><span class="pill">📱 Phone & computer</span></div>
+<h1><span class="w1">Fun Games</span><span class="w2">With Friends</span></h1>
+<p>${esc(site.tagline)}. Race through neon cities, battle in live trivia, and play right in your browser on any phone or computer.</p>
+<div class="ctas"><a class="btn big" href="#games">▶ Start playing</a><a class="btn ghost big" href="games/${games.find((g) => g.slug === 'quizrush')?.slug || games[0].slug}/index.html">👥 Play with friends</a></div>
+<div class="float"><span>🎮 ${games.length} games</span><span>👥 Multiplayer rooms</span><span>📱 Phone &amp; computer</span></div>
+</div>
+<a class="cue" href="#games" aria-label="Scroll to games"><span></span></a>
 </section>
+<div class="marq" aria-hidden="true"><div>${[...marquee, ...marquee, ...marquee].map((t) => `<span>${esc(t)}</span>`).join('')}</div></div>
 <div class="wrap">${adUnit('top')}</div>
 <section class="sec wrap" id="games" aria-labelledby="games-h">
-<h2 id="games-h">All games</h2>
+<h2 class="big-h rv" id="games-h">Pick a game. <em>Bring your friends.</em></h2>
+<div class="spots">${games.map(spot).join('\n')}</div>
+</section>
+<section class="stats wrap rv" aria-label="Numbers">
+<div><b data-count="1900" data-suffix="+">1,900+</b><span>trivia questions</span></div>
+<div><b data-count="12">12</b><span>players in one room</span></div>
+<div><b data-count="9">9</b><span>race tracks and arenas</span></div>
+<div><b data-count="0">0</b><span>downloads needed</span></div>
+</section>
+<section class="sec wrap" aria-labelledby="all-h">
+<h2 class="rv" id="all-h">All games</h2>
 <div class="grid">${games.map((g) => card(g, '')).join('\n')}
-<div class="card soon"><p><b style="color:var(--tx)">More games coming soon</b><br>New games are added here as they are made.</p></div></div>
+<div class="card soon rv"><p><b style="color:var(--tx)">More games coming soon</b><br>New games are added here as they are made.</p></div></div>
 </section>
 <section class="sec wrap" aria-labelledby="how-h">
-<div class="panel"><h2 id="how-h">How to play with friends</h2>
-<div class="cols"><ul class="list" style="--acc:var(--a)">
-<li>Open a game and press Play. Every game runs in your browser, so there is nothing to install.</li>
-<li>In multiplayer games, one player creates a room and shares the room code. Friends type the code on their own phone or computer to join.</li>
-<li>No friends online? Most games have a solo or AI mode so you can practise first.</li></ul>
-<div><p>Fun Games With Friends is a small home for games made by ${esc(site.owner)}, a self-taught game developer from ${esc(site.country)}. Each game page has the controls, tips and screenshots, so you know what to expect before you press Play.</p>
-<a class="btn ghost" href="about.html">About the creator</a></div></div></div>
+<h2 class="rv" id="how-h">How to play with friends</h2>
+<div class="steps">
+<div class="step tilt rv" data-tilt="8"><i>1</i><h3>Open a game</h3><p>Pick a game and press Play. It runs in your browser, so there is nothing to install.</p></div>
+<div class="step tilt rv" data-tilt="8"><i>2</i><h3>Share the code</h3><p>In multiplayer games one player creates a room and sends the room code to friends.</p></div>
+<div class="step tilt rv" data-tilt="8"><i>3</i><h3>Play together</h3><p>Friends join from their own phone or computer. No friends online? Try solo or AI mode.</p></div>
+</div>
+<div class="panel rv"><p style="margin:0">Fun Games With Friends is a small home for games made by ${esc(site.owner)}, a self-taught game developer from ${esc(site.country)}. Each game page has the controls, tips and screenshots, so you know what to expect before you press Play. <a href="about.html">About the creator →</a></p></div>
 </section>
 <div class="wrap">${adUnit('bottom')}</div>`;
 
 const out = {};
 out['index.html'] = page({
-  root: '', path: '', title: `${site.name} | Free browser games to play with friends`, desc: site.description, body: home, current: 'games',
+  root: '', path: '', title: `${site.name} | Free browser games to play with friends`, desc: site.description, body: home, current: 'games', scene: true,
   jsonld: { '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url: base, description: site.description },
 });
 
@@ -108,24 +140,26 @@ for (const g of games) {
   const others = games.filter((o) => o.slug !== g.slug);
   const tall = g.orientation !== 'landscape';
   const body = `<div class="wrap" style="--acc:${g.accent}">
-<p class="crumbs"><a href="${root}index.html">Home</a> › <a href="${root}index.html#games">Games</a> › ${esc(g.title)}</p>
-<div class="gh"><div><h1>${esc(g.title)}</h1><p>${esc(g.short)}</p></div><div class="tags">${g.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div></div>
+</div><section class="gband" style="--acc:${g.accent}"><canvas class="scene3d" data-lite="1" data-accent="${g.accent}" aria-hidden="true"></canvas><div class="shade" aria-hidden="true"></div>
+<div class="wrap"><p class="crumbs"><a href="${root}index.html">Home</a> › <a href="${root}index.html#games">Games</a> › ${esc(g.title)}</p>
+<div class="gh"><div><span class="genre">${esc(g.genre)}</span><h1>${esc(g.title)}</h1><p>${esc(g.short)}</p></div><div class="tags">${g.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div></div></div></section>
+<div class="wrap" style="--acc:${g.accent}">
 ${adUnit('top')}
 <div class="layout"><div>
-<div class="player${tall ? ' tall' : ''}" id="player" data-src="${esc(g.playUrl)}" data-title="${esc(g.title)}">
+<div class="pframe"><div class="player${tall ? ' tall' : ''}" id="player" data-src="${esc(g.playUrl)}" data-title="${esc(g.title)}">
 <button class="start" type="button" aria-label="Play ${esc(g.title)}"><img src="${root}assets/img/${g.cover}" alt="" width="1280" height="720">
 <span class="in"><span class="playbig" aria-hidden="true">▶</span><strong>Play ${esc(g.title)}</strong><small>Free · runs in your browser</small></span></button>
-</div>
+</div></div>
 <div class="bar"><span id="status" role="status">Press Play to start. The first load can take up to a minute.</span>
 <span class="acts"><button class="btn ghost" id="fullscreen" type="button">⛶ Fullscreen</button><a class="btn ghost" href="${esc(g.playUrl)}" target="_blank" rel="noopener">Open in new tab ↗</a></span></div>
 ${adUnit('bottom')}
-<section class="panel" aria-labelledby="about-h"><h2 id="about-h">About ${esc(g.title)}</h2>${g.description.map((p) => `<p>${esc(p)}</p>`).join('')}</section>
+<section class="panel rv" aria-labelledby="about-h"><h2 id="about-h">About ${esc(g.title)}</h2>${g.description.map((p) => `<p>${esc(p)}</p>`).join('')}</section>
 <div class="cols">
-<section class="panel" aria-labelledby="feat-h"><h2 id="feat-h">Features</h2><ul class="list">${g.features.map((f) => `<li>${esc(f)}</li>`).join('')}</ul></section>
-<section class="panel" aria-labelledby="ctrl-h"><h2 id="ctrl-h">How to play</h2><table class="keys"><tbody>${g.controls.map(([a, b]) => `<tr><td>${esc(a)}</td><td><kbd>${esc(b)}</kbd></td></tr>`).join('')}</tbody></table></section>
+<section class="panel rv" aria-labelledby="feat-h"><h2 id="feat-h">Features</h2><ul class="list">${g.features.map((f) => `<li>${esc(f)}</li>`).join('')}</ul></section>
+<section class="panel rv" aria-labelledby="ctrl-h"><h2 id="ctrl-h">How to play</h2><table class="keys"><tbody>${g.controls.map(([a, b]) => `<tr><td>${esc(a)}</td><td><kbd>${esc(b)}</kbd></td></tr>`).join('')}</tbody></table></section>
 </div>
-<section class="panel" aria-labelledby="tips-h"><h2 id="tips-h">Tips</h2><ul class="list">${g.tips.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></section>
-<section class="panel" aria-labelledby="shots-h"><h2 id="shots-h">Screenshots</h2><div class="shots">${g.screenshots.map(([s, c]) => `<figure><img src="${root}assets/img/${s}" alt="${esc(g.title)}: ${esc(c)}" width="1280" height="720" loading="lazy"><figcaption>${esc(c)}</figcaption></figure>`).join('')}</div></section>
+<section class="panel rv" aria-labelledby="tips-h"><h2 id="tips-h">Tips</h2><ul class="list">${g.tips.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></section>
+<section class="panel rv" aria-labelledby="shots-h"><h2 id="shots-h">Screenshots</h2><div class="shots">${g.screenshots.map(([s, c]) => `<figure><img src="${root}assets/img/${s}" alt="${esc(g.title)}: ${esc(c)}" width="1280" height="720" loading="lazy"><figcaption>${esc(c)}</figcaption></figure>`).join('')}</div></section>
 </div>
 <aside class="side" aria-label="More games"><div class="sticky">
 ${adUnit('side')}
@@ -135,7 +169,7 @@ ${others.length ? '' : '<p class="pill">More games coming soon</p>'}
 </div></aside>
 </div></div>`;
   out[`games/${g.slug}/index.html`] = page({
-    root, path: `games/${g.slug}/`, title: `${g.title}: play free online | ${site.name}`, desc: `${g.short} Play ${g.title} free in your browser on ${site.name}.`, image: g.og, body, current: 'games',
+    root, path: `games/${g.slug}/`, title: `${g.title}: play free online | ${site.name}`, desc: `${g.short} Play ${g.title} free in your browser on ${site.name}.`, image: g.og, body, current: 'games', scene: true,
     jsonld: { '@context': 'https://schema.org', '@type': 'VideoGame', name: g.title, description: g.short, genre: g.genre, url: base + `games/${g.slug}/`, image: base + 'assets/img/' + g.og, playMode: 'MultiPlayer', gamePlatform: 'Web browser', applicationCategory: 'Game', operatingSystem: 'Any', author: { '@type': 'Person', name: site.owner }, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
   });
 }
