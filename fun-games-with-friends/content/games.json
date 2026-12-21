@@ -154,5 +154,99 @@
     "added": "2026-12-21",
     "icon": "🧠",
     "thumb": "quizrush-thumb.webp"
+  },
+  {
+    "slug": "cart-rush",
+    "title": "CART RUSH",
+    "genre": "Racing",
+    "tags": [
+      "3D",
+      "Racing",
+      "Stunts",
+      "Multiplayer"
+    ],
+    "accent": "#dafe40",
+    "short": "Downhill shopping-cart racing with nitro, shoves and backflips on 6 mountain tracks. Race 3 bots or up to 3 friends.",
+    "description": [
+      "Cart Rush is a downhill race in a shopping cart. Steer around rocks, swinging hammers and bins, grab gold coins for nitro, and hit blue pads for a burst of speed on the way to the finish line.",
+      "There are 6 tracks. Summit Run, Ember Ridge and Frost Drop are fast road courses from Easy to Expert. Mustang Scree, Kali Gorge and Khumbu Icefall are rocky stunt courses where turquoise ramps launch you into a backflip, or a frontflip if you hold Front at takeoff. Land straight to earn up to 12 nitro.",
+      "Race 3 bots in solo mode, or create a private room and share the seven-character code so 2 to 4 friends can join. Get close to a rival and press Push to shove them off line. Coins you earn unlock new drivers and carts in the Garage, and your best time on every track is saved in your browser."
+    ],
+    "features": [
+      "Online rooms for 2–4 players",
+      "Solo races against 3 bots",
+      "6 tracks, including 3 stunt courses",
+      "Backflips, frontflips and shoves",
+      "3 drivers and 3 carts to unlock",
+      "Keyboard, gamepad and touch controls"
+    ],
+    "controls": [
+      [
+        "Steer",
+        "A D or ← →"
+      ],
+      [
+        "Brake",
+        "S or ↓"
+      ],
+      [
+        "Nitro",
+        "Space"
+      ],
+      [
+        "Shove a nearby rival",
+        "E"
+      ],
+      [
+        "Frontflip (stunt tracks)",
+        "Hold F at takeoff"
+      ],
+      [
+        "Restart a solo race",
+        "R"
+      ],
+      [
+        "Xbox controller",
+        "Left stick, LT brake, A nitro, X push, Y front"
+      ],
+      [
+        "Phone and tablet",
+        "On-screen buttons"
+      ]
+    ],
+    "tips": [
+      "Follow the line of gold coins: it leads you onto the ramps and refills your nitro.",
+      "Ease off steering before you land a flip, or it becomes a rough landing.",
+      "Save Push for when a rival is right beside you. It has a few seconds of cooldown."
+    ],
+    "playUrl": "https://cart-race.onrender.com/",
+    "orientation": "landscape",
+    "cover": "cartrush-cover.webp",
+    "og": "cartrush-og.jpg",
+    "screenshots": [
+      [
+        "cartrush-gorge.webp",
+        "Kali Gorge with coins and a turbo pad"
+      ],
+      [
+        "cartrush-flip.webp",
+        "A backflip off a ramp on Mustang Scree"
+      ],
+      [
+        "cartrush-khumbu.webp",
+        "Landing a backflip on Khumbu Icefall"
+      ],
+      [
+        "cartrush-summit.webp",
+        "Air time on Summit Run"
+      ],
+      [
+        "cartrush-home.webp",
+        "Pick a track, race solo or create a room"
+      ]
+    ],
+    "added": "2026-12-22",
+    "icon": "🛒",
+    "thumb": "cartrush-thumb.webp"
   }
 ]

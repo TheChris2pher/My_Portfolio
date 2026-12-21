@@ -93,7 +93,7 @@ const home = `<section class="hero3d">
 <div class="wrap hin">
 <span class="kicker">Free · No download · No sign-up</span>
 <h1>Fun Games <em>With Friends</em></h1>
-<p>${esc(site.tagline)}. Race through neon cities, battle your friends in live trivia, and play right in your browser on a phone or computer.</p>
+<p>${esc(site.tagline)}. Race through neon cities, battle your friends in live trivia, flip shopping carts down mountains, and play right in your browser on a phone or computer.</p>
 <div class="pills"><span class="pill">🎮 ${games.length} games</span><span class="pill">👥 Multiplayer</span><span class="pill">📱 Phone & computer</span></div>
 <div class="ctas"><a class="btn big" href="#games">▶ Start playing</a></div>
 </div>

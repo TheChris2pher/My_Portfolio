@@ -97,5 +97,26 @@
       ["h2", "Troubleshooting"],
       ["p", "If the game takes a while to open the first time, the game server is waking up. Wait up to a minute and refresh. If a friend cannot join, check that the code is typed correctly and that the match has not started yet, because players can only join in the lobby."]
     ]
+  },
+  {
+    "slug": "cart-rush-tips-to-win",
+    "game": "cart-rush",
+    "title": "Cart Rush tips: land flips, keep your nitro and win",
+    "desc": "How ramps, flips, coins, turbo pads and shoves work in Cart Rush, with tips for every track.",
+    "date": "2026-12-22",
+    "read": 4,
+    "body": [
+      ["p", "Cart Rush looks simple: point the cart downhill and hold on. But the fastest riders are the ones who use every coin, ramp and pad on the way. This guide explains how each part of the track works and how to use it."],
+      ["h2", "Coins are your nitro"],
+      ["p", "Every gold coin refills some nitro and is worth 2 credits at the finish. Coins are laid out in lines, and on the stunt tracks those lines lead straight onto the ramps. Following them is usually the fastest way down. Use nitro with Space on long straight stretches, and stop using it before rocks so you have time to steer."],
+      ["h2", "Blue pads and obstacles"],
+      ["p", "Blue turbo pads give a strong burst of speed and extra nitro, so drive over every one you can. Rocks, bins and swinging hammers knock you sideways and cost most of your speed. On the road tracks, watch the hammer's swing and pass on the side it is moving away from."],
+      ["h2", "Landing flips on the stunt tracks"],
+      ["p", "Mustang Scree, Kali Gorge and Khumbu Icefall have turquoise ramps. Every ramp launches you into a backflip. Hold F, Y on a controller or Front on a phone right at takeoff to do a frontflip instead. The important part is the landing: let go of the steering before you touch down. A straight landing adds up to 12 nitro, but landing while turning hard slows you down."],
+      ["h2", "Shoving rivals"],
+      ["p", "Press E, X on a controller or Push on a phone when a rival is right next to you to knock them sideways. If nobody is close enough you will see Out of reach, and you still have to wait for the cooldown. Save it for a tight spot near an obstacle, where a shove costs them the most."],
+      ["h2", "Play with friends"],
+      ["p", "Choose the track first, then press Create room and share the seven-character code. Friends press Join room and type it in. The host starts the race when 2 to 4 riders are in. If someone disconnects, a bot takes over their cart so the race can finish."]
+    ]
   }
 ]
