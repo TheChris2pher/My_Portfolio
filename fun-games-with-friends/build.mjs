@@ -4,6 +4,8 @@ import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync } from 'node
 
 const site = JSON.parse(readFileSync('content/site.json', 'utf8'));
 const games = JSON.parse(readFileSync('content/games.json', 'utf8'));
+const guides = existsSync('content/guides.json') ? JSON.parse(readFileSync('content/guides.json', 'utf8')) : [];
+const fmtDate = (d) => new Date(d + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const base = site.url.endsWith('/') ? site.url : site.url + '/';
 const client = (site.adsense?.client || '').trim();
@@ -13,7 +15,7 @@ const year = new Date().getFullYear();
 function adUnit(name, root) {
   const slot = (slots[name] || '').trim();
   if (!client || !slot) return '';
-  const size = name === 'side'
+  const size = name === 'article' ? `style="display:block;text-align:center" data-ad-layout="in-article" data-ad-format="fluid"` : name === 'side'
     ? `style="display:inline-block;width:300px;height:600px"`
     : `style="display:block" data-ad-format="auto" data-full-width-responsive="true"`;
   return `<div class="ad"><span class="lbl">Advertisement</span><ins class="adsbygoogle" ${size} data-ad-client="${esc(client)}" data-ad-slot="${esc(slot)}"></ins></div>`;
@@ -31,6 +33,7 @@ function page({ root, path, title, desc, image, body, current, jsonld, scene }) 
 <meta name="claude:search" content="A dark, colourful website of free browser games to play with friends. Visitors pick a game card, read its controls and tips, and press Play to start it in the page. Similar to an HTML5 game portal or arcade site.">
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${esc(canonical)}">
+${site.searchConsole ? `<meta name="google-site-verification" content="${esc(site.searchConsole)}">` : ''}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="${esc(site.name)}">
 <meta property="og:title" content="${esc(title)}">
@@ -53,7 +56,8 @@ ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld)}</script
 <header class="top"><div class="wrap">
 <a class="logo" href="${root}index.html"><i aria-hidden="true">▶</i><span>Fun Games <b>With Friends</b></span></a>
 <nav class="nav" aria-label="Main">
-<a href="${root}index.html#games"${current === 'games' ? ' aria-current="page"' : ''}>Games</a>
+<a class="opt" href="${root}index.html#games"${current === 'games' ? ' aria-current="page"' : ''}>Games</a>
+<a href="${root}guides/index.html"${current === 'guides' ? ' aria-current="page"' : ''}>Guides</a>
 <a class="opt" href="${root}about.html"${current === 'about' ? ' aria-current="page"' : ''}>About</a>
 <a href="${root}contact.html"${current === 'contact' ? ' aria-current="page"' : ''}>Contact</a>
 </nav></div></header>
@@ -62,7 +66,7 @@ ${body}
 </main>
 <footer class="foot"><div class="wrap">
 <span>© ${year} ${esc(site.name)} · Games made by ${esc(site.owner)}</span>
-<nav aria-label="Footer"><a href="${root}about.html">About</a><a href="${root}contact.html">Contact</a><a href="${root}privacy.html">Privacy Policy</a><a href="${root}terms.html">Terms of Use</a></nav>
+<nav aria-label="Footer"><a href="${root}guides/index.html">Guides</a><a href="${root}faq.html">FAQ</a><a href="${root}about.html">About</a><a href="${root}contact.html">Contact</a><a href="${root}privacy.html">Privacy Policy</a><a href="${root}terms.html">Terms of Use</a></nav>
 </div></footer>
 ${scene ? `<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
 <script src="${root}assets/js/scene.js" defer></script>
@@ -76,6 +80,11 @@ const card = (g, root) => `<a class="card tilt rv" data-tilt="8" href="${root}ga
 ${g.thumb ? `<span class="tw"><img class="thumb" src="${root}assets/img/${g.thumb}" alt="${esc(g.title)} poster" width="1280" height="720" loading="lazy"><span class="glare" aria-hidden="true"></span></span>` : `<span class="tw art" aria-hidden="true"><span class="ico">${g.icon || '🎮'}</span><span class="nm">${esc(g.title)}</span><span class="glare"></span></span>`}
 <div class="body"><div class="tags">${g.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>
 <h3>${esc(g.title)}</h3><p>${esc(g.short)}</p><span class="btn">▶ Play now</span></div></a>`;
+
+// ---------- guides helpers ----------
+const gameOf = (d) => games.find((g) => g.slug === d.game);
+const guideCard = (d, root) => { const g = gameOf(d); return `<a class="gcard tilt rv" data-tilt="6" href="${root}guides/${d.slug}.html" style="--acc:${g?.accent || 'var(--b)'}"><span class="genre">${esc(g?.title || 'Guide')} · ${d.read} min read</span><h3>${esc(d.title)}</h3><p>${esc(d.desc)}</p><span class="more">Read guide →</span></a>`; };
+const block = ([t, v]) => t === 'h2' ? `<h2>${esc(v)}</h2>` : t === 'ul' ? `<ul>${v.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>` : `<p>${esc(v)}</p>`;
 
 // ---------- home ----------
 const home = `<section class="hero3d">
@@ -95,6 +104,7 @@ const home = `<section class="hero3d">
 <div class="grid">${games.map((g) => card(g, '')).join('\n')}
 <div class="card soon rv"><p><b style="color:var(--tx)">More games coming soon</b><br>New games are added here as they are made.</p></div></div>
 </section>
+${guides.length ? `<section class="sec wrap" aria-labelledby="gd-h"><h2 id="gd-h">Guides and tips</h2><div class="glist">${guides.map((d) => guideCard(d, '')).join('')}</div></section>` : ''}
 <section class="sec wrap" aria-labelledby="how-h">
 <div class="panel rv"><h2 id="how-h">How to play with friends</h2>
 <div class="cols"><ul class="list" style="--acc:var(--a)">
@@ -137,6 +147,7 @@ ${adUnit('bottom')}
 <section class="panel rv" aria-labelledby="ctrl-h"><h2 id="ctrl-h">How to play</h2><table class="keys"><tbody>${g.controls.map(([a, b]) => `<tr><td>${esc(a)}</td><td><kbd>${esc(b)}</kbd></td></tr>`).join('')}</tbody></table></section>
 </div>
 <section class="panel rv" aria-labelledby="tips-h"><h2 id="tips-h">Tips</h2><ul class="list">${g.tips.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></section>
+${guides.filter((d) => d.game === g.slug).length ? `<section class="panel rv" aria-labelledby="gg-h"><h2 id="gg-h">${esc(g.title)} guides</h2><ul class="list">${guides.filter((d) => d.game === g.slug).map((d) => `<li><a href="${root}guides/${d.slug}.html">${esc(d.title)}</a></li>`).join('')}</ul></section>` : ''}
 <section class="panel rv" aria-labelledby="shots-h"><h2 id="shots-h">Screenshots</h2><div class="shots">${g.screenshots.map(([s, c]) => `<figure><img src="${root}assets/img/${s}" alt="${esc(g.title)}: ${esc(c)}" width="1280" height="720" loading="lazy"><figcaption>${esc(c)}</figcaption></figure>`).join('')}</div></section>
 </div>
 <aside class="side" aria-label="More games"><div class="sticky">
@@ -191,14 +202,51 @@ out['terms.html'] = page({ root: '', path: 'terms.html', title: `Terms of Use | 
 <h2>Contact</h2><p><a href="mailto:${esc(site.email)}">${esc(site.email)}</a></p>`) });
 out['404.html'] = page({ root: (site.url.match(/github\.io\/([^/]+)\//) ? '/' + site.url.match(/github\.io\/([^/]+)\//)[1] + '/' : '/'), path: '404.html', title: `Page not found | ${site.name}`, desc: 'Page not found.', body: doc('Page not found', `<p>That page does not exist. <a href="${base}">Go to all games</a>.</p>`) });
 
+// ---------- guides ----------
+out['guides/index.html'] = page({ root: '../', path: 'guides/index.html', title: `Game guides and tips | ${site.name}`, desc: `Guides, tips and how-tos for ${games.map((g) => g.title).join(' and ')}.`, current: 'guides', scene: false,
+  body: `<section class="doc wrap" style="max-width:1100px"><h1>Guides and tips</h1><p style="color:var(--mut);max-width:640px">Learn the controls, scoring and strategies for every game on ${esc(site.name)}, and how to set up a game night with friends.</p><div class="glist" style="margin-top:26px">${guides.map((d) => guideCard(d, '../')).join('')}</div></section>` });
+for (const d of guides) {
+  const g = gameOf(d), root = '../', half = Math.ceil(d.body.length / 2);
+  const others = guides.filter((x) => x.slug !== d.slug).slice(0, 3);
+  out[`guides/${d.slug}.html`] = page({ root, path: `guides/${d.slug}.html`, title: `${d.title} | ${site.name}`, desc: d.desc, image: g?.og, current: 'guides',
+    jsonld: { '@context': 'https://schema.org', '@type': 'Article', headline: d.title, description: d.desc, datePublished: d.date, dateModified: d.date, author: { '@type': 'Person', name: site.owner }, publisher: { '@type': 'Organization', name: site.name }, image: g ? base + 'assets/img/' + g.og : undefined, mainEntityOfPage: base + `guides/${d.slug}.html` },
+    body: `<article class="doc wrap" style="--acc:${g?.accent || 'var(--b)'}">
+<p class="crumbs"><a href="${root}index.html">Home</a> › <a href="${root}guides/index.html">Guides</a></p>
+<span class="genre">${esc(g?.title || 'Guide')}</span><h1>${esc(d.title)}</h1>
+<p class="upd">By ${esc(site.owner)} · ${fmtDate(d.date)} · ${d.read} min read</p>
+${d.body.slice(0, half).map(block).join('')}
+${adUnit('article')}
+${d.body.slice(half).map(block).join('')}
+${g ? `<div class="cta-box"><div><b>Ready to play ${esc(g.title)}?</b><br><span>${esc(g.short)}</span></div><a class="btn" href="${root}games/${g.slug}/index.html">▶ Play ${esc(g.title)}</a></div>` : ''}
+${others.length ? `<h2>More guides</h2><ul>${others.map((o) => `<li><a href="${o.slug}.html">${esc(o.title)}</a></li>`).join('')}</ul>` : ''}
+</article>` });
+}
+
+// ---------- faq ----------
+const faqs = [
+  ['Are the games free?', `Yes. Every game on ${site.name} is free to play in your browser. There is nothing to buy.`],
+  ['Do I need to download or install anything?', 'No. The games run in your web browser on a phone, tablet or computer. Chrome, Edge, Firefox and Safari all work.'],
+  ['Do I need an account?', 'No account is needed to start playing. In multiplayer games you only type a nickname.'],
+  ['How do I play with friends?', 'Open a multiplayer game such as QuizRush, create a room and send the room code to your friends. They open the same game on their own device, type the code and join your room.'],
+  ['How many people can play together?', 'QuizRush rooms hold up to 12 players. ACHOTA DRIVES online races hold up to 5 players, and you can also race against AI rivals.'],
+  ['Why does a game take a while to load the first time?', 'The game servers go to sleep when nobody is playing. The first player wakes them up, which can take up to a minute. After that the game loads quickly.'],
+  ['Can I play on my phone?', 'Yes. ACHOTA DRIVES shows on-screen buttons on phones and tablets, and QuizRush works with taps. For racing, turn your phone sideways.'],
+  ['Why are there ads?', 'Ads help pay for the game servers and the time it takes to make new games, so the games can stay free. Ads are kept outside the game area.'],
+  ['I found a bug or have an idea for a game. How do I tell you?', `Send an email to ${site.email}. Please include the game name, your device and browser, and what happened.`],
+];
+out['faq.html'] = page({ root: '', path: 'faq.html', title: `FAQ | ${site.name}`, desc: `Answers to common questions about ${site.name}: playing with friends, devices, loading and more.`,
+  jsonld: { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  body: doc('Frequently asked questions', faqs.map(([q, a]) => `<h2>${esc(q)}</h2><p>${esc(a)}</p>`).join('') + `<p style="margin-top:28px">Still have a question? <a href="contact.html">Contact us</a>.</p>`) });
+
 // ---------- extras ----------
 out['ads.txt'] = client ? `google.com, ${client.replace(/^ca-/, '')}, DIRECT, f08c47fec0942fa0\n` : '# Add your AdSense line here once approved, e.g.\n# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0\n';
 out['robots.txt'] = `User-agent: *\nAllow: /\nSitemap: ${base}sitemap.xml\n`;
-const urls = ['', ...games.map((g) => `games/${g.slug}/`), 'about.html', 'contact.html', 'privacy.html', 'terms.html'];
+const urls = ['', ...games.map((g) => `games/${g.slug}/`), 'guides/index.html', ...guides.map((d) => `guides/${d.slug}.html`), 'faq.html', 'about.html', 'contact.html', 'privacy.html', 'terms.html'];
 out['sitemap.xml'] = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${base}${u}</loc></url>`).join('\n')}\n</urlset>\n`;
 out['.nojekyll'] = '';
 out['favicon.svg'] = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffcc4d"/><stop offset="1" stop-color="#ff5fa2"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#g)"/><path d="M25 18l22 14-22 14z" fill="#1a0f2e"/></svg>\n`;
 
 if (existsSync('games')) rmSync('games', { recursive: true });
+if (existsSync('guides')) rmSync('guides', { recursive: true });
 for (const [p, c] of Object.entries(out)) { const d = p.split('/').slice(0, -1).join('/'); if (d) mkdirSync(d, { recursive: true }); writeFileSync(p, c); }
 console.log('Built', Object.keys(out).length, 'files for', games.length, 'games.');
