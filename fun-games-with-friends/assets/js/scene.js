@@ -1,4 +1,4 @@
-// 3D backdrop: neon synthwave grid, striped sun, floating game shapes, star dust.
+// 3D backdrop: neon grid floor, floating game shapes, star dust.
 // Runs on any <canvas class="scene3d">. data-accent sets the main colour, data-lite="1" draws a lighter version.
 (function () {
   if (!window.THREE) return;
@@ -9,7 +9,7 @@
     try { r = new THREE.WebGLRenderer({ canvas: cv, antialias: !small, alpha: true, powerPreference: 'high-performance' }); }
     catch (e) { cv.remove(); return; }
     var lite = cv.dataset.lite === '1';
-    var accent = new THREE.Color(cv.dataset.accent || '#ff5fa2');
+    var accent = new THREE.Color(cv.dataset.accent || '#ff6b9a');
     r.setPixelRatio(Math.min(window.devicePixelRatio || 1, small ? 1.3 : 1.75));
     var sc = new THREE.Scene();
     sc.fog = new THREE.Fog(0x07081a, 14, lite ? 45 : 70);
@@ -17,43 +17,33 @@
     cam.position.set(0, 2.4, 10);
 
     // neon grid floor that scrolls toward the camera
-    var grid = new THREE.GridHelper(240, 120, accent, 0x3b2d8f);
-    grid.material.transparent = true; grid.material.opacity = 0.75;
+    var grid = new THREE.GridHelper(240, 120, 0x4fe3d6, 0x3a2f8f);
+    grid.material.transparent = true; grid.material.opacity = 0.6;
     grid.position.y = -2.6; sc.add(grid);
-
-    // striped synthwave sun
-    if (!lite) {
-      var c = document.createElement('canvas'); c.width = c.height = 256;
-      var x = c.getContext('2d'), g = x.createLinearGradient(0, 0, 0, 256);
-      g.addColorStop(0, '#ffe066'); g.addColorStop(0.55, '#ff7a59'); g.addColorStop(1, '#ff2f92');
-      x.fillStyle = g; x.beginPath(); x.arc(128, 128, 128, 0, Math.PI * 2); x.fill();
-      x.globalCompositeOperation = 'destination-out';
-      for (var i = 0; i < 7; i++) { var y = 150 + i * 15, h = 2 + i * 1.6; x.fillRect(0, y, 256, h); }
-      var sun = new THREE.Mesh(new THREE.PlaneGeometry(26, 26), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, fog: false }));
-      sun.position.set(small ? 0 : 9, 6, -70); sc.add(sun);
-    }
 
     // lights
     sc.add(new THREE.AmbientLight(0x6060a0, 0.9));
     var l1 = new THREE.PointLight(accent.getHex(), 2.2, 40); l1.position.set(-6, 5, 6); sc.add(l1);
     var l2 = new THREE.PointLight(0x57e7de, 1.8, 40); l2.position.set(7, 3, 4); sc.add(l2);
 
-    // floating shapes: a die (box), a gem, a ring, a pyramid, a knot, a quiz "?" cube
+    // floating shapes, kept to the sides so they never sit behind the text
+    var G = 0xffc94d, C = 0x4fe3d6, P = 0xff6b9a;
     var defs = [
-      [new THREE.IcosahedronGeometry(1.1, 0), 0x57e7de, -5.2, 1.6, -1],
-      [new THREE.TorusGeometry(0.9, 0.28, 18, 48), 0xff5fa2, 5.4, 2.2, -2],
-      [new THREE.OctahedronGeometry(0.9, 0), 0xffcc4d, -2.6, 3.6, -5],
-      [new THREE.BoxGeometry(1.2, 1.2, 1.2), 0x8b7bff, 3.0, 0.2, 0.5],
-      [new THREE.ConeGeometry(0.8, 1.4, 4), 0xff7a59, -7.5, -0.4, -4],
-      [new THREE.TorusKnotGeometry(0.6, 0.2, 90, 12), 0x57e7de, 8.2, 4.2, -7]
+      [new THREE.IcosahedronGeometry(1.0, 0), C, -10.2, 2.8, -2],
+      [new THREE.TorusGeometry(0.85, 0.27, 18, 48), P, 10.4, 3.2, -2],
+      [new THREE.OctahedronGeometry(0.85, 0), G, -12.5, -0.6, -4],
+      [new THREE.BoxGeometry(1.1, 1.1, 1.1), C, 12.2, -0.4, -4],
+      [new THREE.TorusKnotGeometry(0.55, 0.18, 90, 12), G, 15.5, 6.5, -10],
+      [new THREE.ConeGeometry(0.75, 1.3, 4), P, -15.5, 6.2, -10]
     ];
-    if (lite) defs = defs.slice(0, 4);
-    if (small) defs.forEach(function (d) { d[2] *= 0.55; d[3] += 1.2; });
+    if (lite) defs = [defs[1], defs[3], defs[4]];
+    // phones: two small shapes in the top corners, above the text
+    if (small) defs = [[new THREE.IcosahedronGeometry(0.6, 0), C, -3.2, 9.2, -6], [new THREE.TorusGeometry(0.5, 0.17, 16, 40), P, 3.2, 9.5, -6]];
     var shapes = defs.map(function (d, i) {
       var m = new THREE.Mesh(d[0], new THREE.MeshStandardMaterial({ color: d[1], metalness: 0.35, roughness: 0.25, flatShading: true, emissive: d[1], emissiveIntensity: 0.18 }));
       var e = new THREE.LineSegments(new THREE.EdgesGeometry(d[0]), new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.55 }));
       m.add(e); m.position.set(d[2], d[3], d[4]);
-      m.userData = { y: d[3], s: 0.4 + i * 0.13, p: i * 1.7 };
+      m.userData = { y: d[3], s: 0.4 + i * 0.13, p: i * 1.7, side: Math.sign(d[2]), z: d[4], f: Math.abs(d[2]) > 13 ? 0.9 : (Math.abs(d[2]) > 11 ? 0.84 : 0.76) };
       sc.add(m); return m;
     });
 
@@ -70,6 +60,10 @@
     function size() {
       var w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) return;
       r.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix();
+      if (!small) shapes.forEach(function (m) {
+        var u = m.userData, dist = cam.position.z - u.z, half = Math.tan(cam.fov * Math.PI / 360) * dist * cam.aspect;
+        m.position.x = u.side * half * u.f;
+      });
     }
     size(); window.addEventListener('resize', size);
 
@@ -90,7 +84,7 @@
       var sy = Math.min(1, window.scrollY / Math.max(1, cv.clientHeight));
       cam.position.x += (mx * 2.2 - cam.position.x) * 0.05;
       cam.position.y += (2.4 - my * 1.4 + sy * 1.5 - cam.position.y) * 0.05;
-      cam.lookAt(0, 1.2, -6);
+      cam.lookAt(0, 1.4, -6);
       r.render(sc, cam);
     }
     requestAnimationFrame(frame);

@@ -39,6 +39,7 @@ function page({ root, path, title, desc, image, body, current, jsonld, scene }) 
 <meta property="og:image" content="${esc(og)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#07081a">
+<script>document.documentElement.classList.add("js")</script>
 <link rel="icon" href="${root}favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
@@ -72,59 +73,36 @@ ${scene ? `<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/thr
 }
 
 const card = (g, root) => `<a class="card tilt rv" data-tilt="8" href="${root}games/${g.slug}/index.html" style="--acc:${g.accent}">
-<img class="thumb" src="${root}assets/img/${g.cover}" alt="${esc(g.title)} gameplay" width="1280" height="720" loading="lazy">
+<span class="tw art" aria-hidden="true"><span class="ico">${g.icon || '🎮'}</span><span class="nm">${esc(g.title)}</span><span class="glare"></span></span>
 <div class="body"><div class="tags">${g.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>
 <h3>${esc(g.title)}</h3><p>${esc(g.short)}</p><span class="btn">▶ Play now</span></div></a>`;
 
 // ---------- home ----------
-const marquee = [...new Set(games.flatMap((g) => g.tags)), 'Free', 'No download', 'Play with friends'];
-const spot = (g, i) => `<article class="spot rv${i % 2 ? ' flip' : ''}" style="--acc:${g.accent}">
-<a class="stack tilt" data-tilt="14" href="games/${g.slug}/index.html" aria-label="Play ${esc(g.title)}">
-<img class="l3" src="assets/img/${g.screenshots[1]?.[0] || g.cover}" alt="" width="1280" height="720" loading="lazy">
-<img class="l2" src="assets/img/${g.screenshots[0]?.[0] || g.cover}" alt="" width="1280" height="720" loading="lazy">
-<img class="l1" src="assets/img/${g.cover}" alt="${esc(g.title)} gameplay" width="1280" height="720" loading="lazy">
-<span class="glare" aria-hidden="true"></span><span class="playdot" aria-hidden="true">▶</span></a>
-<div class="info"><span class="genre">${esc(g.genre)}</span>
-<h3>${esc(g.title)}</h3><p>${esc(g.short)}</p>
-<ul class="chips">${g.features.slice(0, 4).map((f) => `<li>${esc(f)}</li>`).join('')}</ul>
-<a class="btn" href="games/${g.slug}/index.html">▶ Play ${esc(g.title)}</a></div></article>`;
 const home = `<section class="hero3d">
 <canvas class="scene3d" aria-hidden="true"></canvas>
 <div class="shade" aria-hidden="true"></div>
 <div class="wrap hin">
 <span class="kicker">Free · No download · No sign-up</span>
-<h1><span class="w1">Fun Games</span><span class="w2">With Friends</span></h1>
-<p>${esc(site.tagline)}. Race through neon cities, battle in live trivia, and play right in your browser on any phone or computer.</p>
-<div class="ctas"><a class="btn big" href="#games">▶ Start playing</a><a class="btn ghost big" href="games/${games.find((g) => g.slug === 'quizrush')?.slug || games[0].slug}/index.html">👥 Play with friends</a></div>
-<div class="float"><span>🎮 ${games.length} games</span><span>👥 Multiplayer rooms</span><span>📱 Phone &amp; computer</span></div>
+<h1>Fun Games <em>With Friends</em></h1>
+<p>${esc(site.tagline)}. Race through neon cities, battle your friends in live trivia, and play right in your browser on a phone or computer.</p>
+<div class="pills"><span class="pill">🎮 ${games.length} games</span><span class="pill">👥 Multiplayer</span><span class="pill">📱 Phone & computer</span></div>
+<div class="ctas"><a class="btn big" href="#games">▶ Start playing</a></div>
 </div>
-<a class="cue" href="#games" aria-label="Scroll to games"><span></span></a>
 </section>
-<div class="marq" aria-hidden="true"><div>${[...marquee, ...marquee, ...marquee].map((t) => `<span>${esc(t)}</span>`).join('')}</div></div>
 <div class="wrap">${adUnit('top')}</div>
 <section class="sec wrap" id="games" aria-labelledby="games-h">
-<h2 class="big-h rv" id="games-h">Pick a game. <em>Bring your friends.</em></h2>
-<div class="spots">${games.map(spot).join('\n')}</div>
-</section>
-<section class="stats wrap rv" aria-label="Numbers">
-<div><b data-count="1900" data-suffix="+">1,900+</b><span>trivia questions</span></div>
-<div><b data-count="12">12</b><span>players in one room</span></div>
-<div><b data-count="9">9</b><span>race tracks and arenas</span></div>
-<div><b data-count="0">0</b><span>downloads needed</span></div>
-</section>
-<section class="sec wrap" aria-labelledby="all-h">
-<h2 class="rv" id="all-h">All games</h2>
+<h2 id="games-h">All games</h2>
 <div class="grid">${games.map((g) => card(g, '')).join('\n')}
 <div class="card soon rv"><p><b style="color:var(--tx)">More games coming soon</b><br>New games are added here as they are made.</p></div></div>
 </section>
 <section class="sec wrap" aria-labelledby="how-h">
-<h2 class="rv" id="how-h">How to play with friends</h2>
-<div class="steps">
-<div class="step tilt rv" data-tilt="8"><i>1</i><h3>Open a game</h3><p>Pick a game and press Play. It runs in your browser, so there is nothing to install.</p></div>
-<div class="step tilt rv" data-tilt="8"><i>2</i><h3>Share the code</h3><p>In multiplayer games one player creates a room and sends the room code to friends.</p></div>
-<div class="step tilt rv" data-tilt="8"><i>3</i><h3>Play together</h3><p>Friends join from their own phone or computer. No friends online? Try solo or AI mode.</p></div>
-</div>
-<div class="panel rv"><p style="margin:0">Fun Games With Friends is a small home for games made by ${esc(site.owner)}, a self-taught game developer from ${esc(site.country)}. Each game page has the controls, tips and screenshots, so you know what to expect before you press Play. <a href="about.html">About the creator →</a></p></div>
+<div class="panel rv"><h2 id="how-h">How to play with friends</h2>
+<div class="cols"><ul class="list" style="--acc:var(--a)">
+<li>Open a game and press Play. Every game runs in your browser, so there is nothing to install.</li>
+<li>In multiplayer games, one player creates a room and shares the room code. Friends type the code on their own phone or computer to join.</li>
+<li>No friends online? Most games have a solo or AI mode so you can practise first.</li></ul>
+<div><p>Fun Games With Friends is a small home for games made by ${esc(site.owner)}, a self-taught game developer from ${esc(site.country)}. Each game page has the controls, tips and screenshots, so you know what to expect before you press Play.</p>
+<a class="btn ghost" href="about.html">About the creator</a></div></div></div>
 </section>
 <div class="wrap">${adUnit('bottom')}</div>`;
 
@@ -164,7 +142,7 @@ ${adUnit('bottom')}
 <aside class="side" aria-label="More games"><div class="sticky">
 ${adUnit('side')}
 <h2 style="font-size:1.1rem;margin:0">More games</h2>
-${others.map((o) => `<a class="mini" href="${root}games/${o.slug}/index.html"><img src="${root}assets/img/${o.cover}" alt="" width="1280" height="720" loading="lazy"><span><b>${esc(o.title)}</b><small>${esc(o.genre)}</small></span></a>`).join('\n')}
+${others.map((o) => `<a class="mini" href="${root}games/${o.slug}/index.html" style="--acc:${o.accent}"><span class="mart" aria-hidden="true">${o.icon || '🎮'}</span><span><b>${esc(o.title)}</b><small>${esc(o.genre)}</small></span></a>`).join('\n')}
 ${others.length ? '' : '<p class="pill">More games coming soon</p>'}
 </div></aside>
 </div></div>`;
