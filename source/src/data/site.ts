@@ -46,6 +46,25 @@ export type Project = {
 }
 export const projects: Project[] = [
   {
+    id: 'fun-games-with-friends',
+    title: 'FUN GAMES WITH FRIENDS',
+    category: 'Browser Games Website',
+    description: 'My own website for free browser games, with ACHOTA DRIVES and QuizRush ready to play. A 3D neon world on the home page, cinematic game posters, a page for every game with controls and tips, guides, and ad spaces ready for Google AdSense.',
+    status: 'Live · new games added over time',
+    tech: ['HTML', 'CSS', 'JavaScript', 'Three.js', 'Node.js'],
+    features: ['3D animated home page', 'Play games right on the page', 'Cinematic 3D game posters', 'Guides, FAQ and game pages', 'Ready for Google AdSense', 'Add a new game from one list'],
+    url: 'https://thechris2pher.github.io/My_Portfolio/fun-games-with-friends/',
+    urlLabel: 'Visit website',
+    featured: true,
+    accent: '#ffc94d',
+    screenshots: [
+      { src: 'images/fgwf-home.webp', caption: '3D home page — screen capture' },
+      { src: 'images/fgwf-games.webp', caption: 'Game cards with cinematic posters — screen capture' },
+      { src: 'images/fgwf-game.webp', caption: 'Game page with the play area — screen capture' },
+      { src: 'images/fgwf-guides.webp', caption: 'Guides and tips — screen capture' },
+    ],
+  },
+  {
     id: 'achota-drives',
     title: 'ACHOTA DRIVES',
     category: 'Multiplayer Racing Game',

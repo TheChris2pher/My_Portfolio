@@ -15,7 +15,7 @@ function Featured({ p }: { p: Project }) {
       {/* Cinematic stage: original 3D promotional render */}
       <div ref={ref} className="relative h-[78svh] min-h-[520px] overflow-hidden rounded-[32px]" style={{ background: '#070606', border: '1px solid var(--line)' }}>
         {car ? (hasWebGL() && inView && <Suspense fallback={null}><CarScene live={inView} /></Suspense>)
-          : p.screenshots[0] && <img src={p.screenshots[0].src} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" style={{ opacity: .5 }} />}
+          : p.screenshots[0] && <img src={p.screenshots[0].src} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" style={{ opacity: p.id === 'fun-games-with-friends' ? .3 : .5 }} />}
         <div className="pointer-events-none absolute inset-0" style={{ background: 'linear-gradient(180deg,rgba(7,6,6,.85) 0%,transparent 30%,transparent 55%,rgba(7,6,6,.95) 100%)' }} />
         <div className="absolute left-5 top-5 right-5 flex flex-wrap items-center justify-between gap-3 sm:left-8 sm:top-8 sm:right-8">
           <span className="label" style={{ color: car ? '#ff7a45' : accent }}>Featured project · {p.category}</span>
@@ -23,10 +23,10 @@ function Featured({ p }: { p: Project }) {
         </div>
         <div className="absolute bottom-6 left-5 right-5 sm:bottom-10 sm:left-8 sm:right-8">
           <motion.h3 id={`${p.id}-h`} initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 1, ease: [.2, .8, .2, 1] }}
-            className="m-0" style={{ font: '700 clamp(3rem,11vw,10rem)/.82 var(--o)', letterSpacing: '-.02em', color: '#fff' }}>
+            className="m-0" style={{ font: p.title.length > 14 ? '700 clamp(2.4rem,7vw,6.2rem)/.9 var(--o)' : '700 clamp(3rem,11vw,10rem)/.82 var(--o)', letterSpacing: '-.02em', color: '#fff' }}>
             {words.slice(0, -1).join(' ')}<br /><span style={{ WebkitTextStroke: `1.5px ${accent}`, color: 'transparent' }}>{words[words.length - 1]}</span>
           </motion.h3>
-          <p className="label mt-4 mb-0" style={{ color: 'rgba(255,255,255,.55)', fontSize: '.6rem' }}>{car ? 'Promotional 3D render — not gameplay footage' : 'Real in-game capture'}</p>
+          <p className="label mt-4 mb-0" style={{ color: 'rgba(255,255,255,.55)', fontSize: '.6rem' }}>{car ? 'Promotional 3D render — not gameplay footage' : p.id === 'fun-games-with-friends' ? 'Screen capture of the live website' : 'Real in-game capture'}</p>
         </div>
       </div>
       <div className="mt-10 grid gap-10 lg:grid-cols-[1.2fr_1fr]">
@@ -46,7 +46,7 @@ function Featured({ p }: { p: Project }) {
       </div>
       {p.screenshots.length > 0 && (
         <Reveal className="mt-16">
-          <p className="label mb-4">{car ? 'Real in-game captures (development build)' : 'Real in-game captures'}</p>
+          <p className="label mb-4">{car ? 'Real in-game captures (development build)' : p.id === 'fun-games-with-friends' ? 'Screen captures of the live website' : 'Real in-game captures'}</p>
           <figure className="m-0">
             <div className="relative aspect-video overflow-hidden rounded-[24px]" style={{ border: '1px solid var(--line)' }}>
               {p.screenshots.map((s, i) => <img key={s.src} src={s.src} alt={s.caption} loading="lazy" decoding="async" width={1280} height={720}
