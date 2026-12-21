@@ -118,5 +118,28 @@
       ["h2", "Play with friends"],
       ["p", "Choose the track first, then press Create room and share the seven-character code. Friends press Join room and type it in. The host starts the race when 2 to 4 riders are in. If someone disconnects, a bot takes over their cart so the race can finish."]
     ]
+  },
+  {
+    "slug": "flashlight-hide-and-seek-tips",
+    "game": "flashlight-hide-and-seek",
+    "title": "Flashlight Hide & Seek tips: hide smarter and find everyone",
+    "desc": "How hiding, bushes, the flashlight and scoring work in Flashlight Hide & Seek, with tips for hiders and seekers.",
+    "date": "2026-12-22",
+    "read": 4,
+    "body": [
+      ["p", "Flashlight Hide & Seek is hide and seek in the dark. One player is the seeker with a flashlight and everyone else hides. This guide explains how a round works and how to win on either side."],
+      ["h2", "How a round works"],
+      ["p", "Every round starts with 15 seconds of hiding. The seeker's screen goes dark and they cannot move, so use that time to get as far away as you can. Then the seek phase starts, and it lasts between 90 and 145 seconds depending on the map. The round ends when time runs out or when everyone has been found."],
+      ["h2", "How you get found"],
+      ["p", "The seeker can only see what the flashlight lights up, plus a small glow right around them. Walls, cars, trees and big rocks block the beam, but low things like benches, desks, tables and gravestones do not. You are found if you stay in the beam for a short moment, about half a second on easy maps and a little longer on hard ones, so a hider who keeps moving can sometimes slip through the light."],
+      ["h2", "Hiding in bushes"],
+      ["p", "Walk into a bush and press Space, E or the Hide button to climb inside. While you are in a bush the flashlight does not find you. The seeker only finds you there by standing right next to the bush. You cannot move while hiding, so if the seeker comes close, press the button again and run."],
+      ["h2", "Tips for the seeker"],
+      ["p", "Sweep the beam slowly across open ground instead of spinning it, because hiders have to stay lit for a moment to count. Walk past bushes close enough to check them, especially near the middle of the map where everyone starts. The first player you find becomes the seeker in the next round."],
+      ["h2", "Scoring and maps"],
+      ["p", "A hider who is not found by the end gets 2 points, and the seeker gets 1 point for each player found. There are 20 maps in four sizes. Easy maps are smaller and brighter with a wide flashlight. Expert maps such as Space Station, Haunted Mansion and The Maze are huge and dark, with a short, narrow beam and lots of places to hide."],
+      ["h2", "Play with friends"],
+      ["p", "Everyone opens the game, enters a name and types the same room code, then presses Play with friends. Anyone in the room can pick the next map and press Start round once at least two players are in. No friends online yet? Use bot practice to learn the maps as the seeker."]
+    ]
   }
 ]

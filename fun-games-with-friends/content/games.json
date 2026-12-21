@@ -248,5 +248,87 @@
     "added": "2026-12-22",
     "icon": "🛒",
     "thumb": "cartrush-thumb.webp"
+  },
+  {
+    "slug": "flashlight-hide-and-seek",
+    "title": "FLASHLIGHT HIDE & SEEK",
+    "genre": "Party",
+    "tags": [
+      "Multiplayer",
+      "Hide and seek",
+      "Party",
+      "2D"
+    ],
+    "accent": "#ffd166",
+    "short": "Hide and seek in the dark. One seeker with a flashlight, everyone else hides. 20 maps from a small backyard to a huge maze.",
+    "description": [
+      "Flashlight Hide & Seek is classic hide and seek, played at night. One player is the seeker and carries a flashlight. Everyone else gets 15 seconds to run and hide behind walls, cars, trees and furniture, or to slip inside a bush, while the seeker keeps their eyes closed.",
+      "Then the hunt begins. The flashlight is the seeker's only light, and walls block the beam. Stay in the light for a moment and you are found. Hiders can see the seeker's beam coming and run, but a hider in a bush is only found if the seeker walks right up to it. Hiders who are still hidden when the time runs out get 2 points, and the seeker gets 1 point for every player found.",
+      "Choose from 20 maps in four sizes, from Backyard and Playground to Castle, Space Station, Haunted Mansion and The Maze. Harder maps are darker, give the seeker a shorter and narrower flashlight and add more hiding spots. Create a room, share the code with up to 23 friends, or practise as the seeker against bots."
+    ],
+    "features": [
+      "Rooms with a share code, up to 24 players",
+      "20 maps in 4 sizes",
+      "Easy, Medium, Hard and Expert maps",
+      "Hide inside bushes",
+      "Bot practice mode",
+      "Keyboard, mouse and touch controls"
+    ],
+    "controls": [
+      [
+        "Move",
+        "W A S D or arrow keys"
+      ],
+      [
+        "Aim the flashlight (seeker)",
+        "Mouse"
+      ],
+      [
+        "Hide in a bush / come out",
+        "Space or E"
+      ],
+      [
+        "Phone and tablet",
+        "Touch and drag to move, Hide button"
+      ],
+      [
+        "Play with friends",
+        "Enter a name and the same room code"
+      ]
+    ],
+    "tips": [
+      "Hide in a bush, but leave before the seeker gets close: they only find you there from right next to it.",
+      "Watch the yellow beam. If it is heading your way, move behind a wall.",
+      "As the seeker, sweep the beam slowly. Hiders have to stay in the light for a moment to be found."
+    ],
+    "playUrl": "https://flashlight-hide-and-seek-ssa7.onrender.com/",
+    "orientation": "landscape",
+    "cover": "fhs-cover.webp",
+    "og": "fhs-og.jpg",
+    "screenshots": [
+      [
+        "fhs-hide.webp",
+        "Hiding in a bush while the seeker sweeps past on Jungle River"
+      ],
+      [
+        "fhs-seek.webp",
+        "The flashlight finds a hider in the Castle"
+      ],
+      [
+        "fhs-maze.webp",
+        "Searching The Maze on Expert"
+      ],
+      [
+        "fhs-lobby.webp",
+        "Room lobby with the share code and map picker"
+      ],
+      [
+        "fhs-menu.webp",
+        "Pick from 20 maps, from Easy to Expert"
+      ]
+    ],
+    "added": "2026-12-22",
+    "icon": "🔦",
+    "thumb": "fhs-thumb.webp"
   }
 ]
