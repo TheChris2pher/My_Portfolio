@@ -72,7 +72,7 @@ export const projects: Project[] = [
     status: 'In active development · playable in the browser',
     tech: ['JavaScript', 'Three.js', 'Node.js', 'Socket.IO', 'HTML', 'CSS'],
     features: ['Online races for 1–5 players', '6 vehicles and 6 characters', '8 tracks plus a battle arena', 'Dynamic weather and time of day', 'Keyboard, gamepad and touch controls'],
-    url: 'https://achota-drives-1.onrender.com/',
+    url: 'https://achota-drives.chris2pr.com/',
     urlLabel: 'Play in browser',
     featured: true,
     screenshots: [
@@ -128,7 +128,7 @@ export const projects: Project[] = [
     status: 'Live · playable in the browser',
     tech: ['JavaScript', 'Canvas', 'Node.js', 'WebSockets', 'HTML', 'CSS'],
     features: ['Rooms with a share code, up to 24 players', '20 maps in 4 sizes', 'Easy, Medium, Hard and Expert maps', 'Flashlight with real line of sight', 'Bot practice mode', 'Keyboard, mouse and touch controls'],
-    url: 'https://flashlight-hide-and-seek-ssa7.onrender.com/',
+    url: 'https://flashlight-hide-and-seek.chris2pr.com/',
     urlLabel: 'Play in browser',
     featured: true,
     accent: '#ffd166',
