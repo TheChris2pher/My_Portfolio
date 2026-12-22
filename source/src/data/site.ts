@@ -53,7 +53,7 @@ export const projects: Project[] = [
     status: 'Live · new games added over time',
     tech: ['HTML', 'CSS', 'JavaScript', 'Three.js', 'Node.js'],
     features: ['3D animated home page', 'Play games right on the page', 'Cinematic 3D game posters', 'Guides, FAQ and game pages', 'Ready for Google AdSense', 'Add a new game from one list'],
-    url: 'https://fungameswithfriends.chris2pr.com/',
+    url: 'https://chris2pr.com/',
     urlLabel: 'Visit website',
     featured: true,
     accent: '#ffc94d',

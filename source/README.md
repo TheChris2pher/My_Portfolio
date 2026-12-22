@@ -29,7 +29,7 @@ Production build: `npm run build` (output in `dist/`), preview it with `npm run 
 
 ## Publish changes to the live site
 This project sits in the `source/` folder of the **My_Portfolio** repository; the built website sits in the repository root,
-which GitHub Pages serves at **https://chris2pr.com/** (custom domain; the old https://thechris2pher.github.io/My_Portfolio/ address redirects there).
+which GitHub Pages serves at **https://portfolio.chris2pr.com/** (custom domain; the old https://thechris2pher.github.io/My_Portfolio/ address redirects there). chris2pr.com itself is the Fun Games With Friends site..
 
 After editing (for example `src/data/site.ts`):
 ```
