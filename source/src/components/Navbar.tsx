@@ -4,6 +4,8 @@ import { Moon, Sun, Menu, X } from 'lucide-react'
 import { person } from '../data/site'
 import { useTheme } from '../hooks/env'
 
+// Fun Games With Friends, shown as an extra link in the menu.
+const GAMES_URL = 'https://fungameswithfriends.chris2pr.com/'
 const LINKS = [{ id: 'home', label: 'Home' }, { id: 'about', label: 'About' }, { id: 'work', label: 'Work' }, { id: 'skills', label: 'Skills' }, { id: 'contact', label: 'Contact' }]
 // Sections that belong to a nav item (for the active indicator).
 const OWNER: Record<string, string> = { home: 'home', about: 'about', create: 'about', work: 'work', achievements: 'work', skills: 'skills', process: 'skills', contact: 'contact' }
@@ -35,6 +37,10 @@ export default function Navbar() {
                 <span className="relative">{l.label}</span>
               </a>
             </li>))}
+          <li>
+            <a href={GAMES_URL} target="_blank" rel="noopener" className="ml-1 block rounded-full px-4 py-2 label transition-colors"
+              style={{ color: 'var(--hi)', fontSize: '.66rem', border: '1px solid var(--line2)' }}>Play Games ↗</a>
+          </li>
         </ul>
         <div className="flex items-center gap-1">
           <button onClick={toggle} aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`} className="grid h-10 w-10 place-items-center rounded-full transition hover:bg-[color-mix(in_srgb,var(--hi)_10%,transparent)]">
@@ -58,6 +64,10 @@ export default function Navbar() {
                 className="flex items-baseline gap-4" style={{ font: '700 clamp(2.6rem,12vw,4rem)/1.1 var(--h)', letterSpacing: '-.04em', color: active === l.id ? 'var(--hi)' : 'var(--tx2)' }}>
                 <span className="label">0{i + 1}</span>{l.label}
               </motion.a>))}
+            <motion.a href={GAMES_URL} target="_blank" rel="noopener" onClick={() => setOpen(false)} initial={{ y: 40, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: .15 + LINKS.length * .06 }}
+              className="flex items-baseline gap-4" style={{ font: '700 clamp(2.6rem,12vw,4rem)/1.1 var(--h)', letterSpacing: '-.04em', color: 'var(--hi)' }}>
+              <span className="label">0{LINKS.length + 1}</span>Play Games ↗
+            </motion.a>
           </motion.div>)}
       </AnimatePresence>
     </header>
