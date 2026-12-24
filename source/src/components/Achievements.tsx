@@ -14,7 +14,7 @@ export default function Achievements() {
           {hl && (<Reveal><li className="glass grid items-center gap-4 rounded-[24px] p-7 md:grid-cols-[180px_1fr_auto]">
             <span className="label" style={{ color: 'var(--accent)' }}>Highlight</span>
             <div><p className="m-0" style={{ font: '700 1.6rem/1.1 var(--h)', color: 'var(--hi)' }}>{hl.title}</p><p className="lead mt-2 mb-0">Highlighted development project · {hl.category} · {hl.status}</p></div>
-            <a href="#work" className="btn btn-ghost">See project <ArrowRight size={16} /></a>
+            <a href={`projects.html#${hl.id}`} className="btn btn-ghost">See project <ArrowRight size={16} /></a>
           </li></Reveal>)}
           {achievements.map(a => (<Reveal key={a.title}><li className="grid gap-2 border-t py-7 md:grid-cols-[180px_1fr]" style={{ borderColor: 'var(--line)' }}>
             <span className="label">{a.year}</span><div><p className="m-0" style={{ font: '700 1.4rem/1.2 var(--h)', color: 'var(--hi)' }}>{a.title}</p><p className="lead mt-2 mb-0">{a.text}</p></div>

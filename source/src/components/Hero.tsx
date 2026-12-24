@@ -33,7 +33,7 @@ export default function Hero({ ready }: { ready: boolean }) {
             <p className="lead mt-3 mb-0">{person.support}</p>
           </motion.div>
           <motion.div className="flex flex-wrap gap-3" initial={{ opacity: 0, y: 18 }} animate={ready ? { opacity: 1, y: 0 } : {}} transition={{ delay: 1, duration: .9 }}>
-            <a href="#work" className="btn btn-solid">Explore my work <ArrowUpRight size={16} /></a>
+            <a href="projects.html" className="btn btn-solid">Explore my work <ArrowUpRight size={16} /></a>
             <a href="#contact" className="btn btn-ghost">Let's connect</a>
           </motion.div>
         </div>
