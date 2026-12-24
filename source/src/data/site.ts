@@ -204,7 +204,7 @@ export const projects: Project[] = [
     description: 'A 3D social deduction game on a runaway night train. Two to ten friends do missions in six carriages to slow the train before a broken bridge, while hidden saboteurs knock people out and cause fires, blackouts and breakdowns. Meetings, chat and voting decide who gets thrown off, and every surviving passenger has to pull the emergency brake together at the end.',
     status: 'Live · playable in the browser',
     tech: ['JavaScript', 'Three.js', 'WebGL', 'Node.js', 'WebSocket', 'HTML', 'CSS'],
-    features: ['Online rooms for 2 to 10 players with a code and invite link', 'Saboteur mode and co-op mode', '26 missions, 14 kinds of mini-game and two-person team missions', 'Six sabotages, meetings with chat and voting', 'Build your own 3D character', 'Keyboard, touch and game controller'],
+    features: ['Online rooms for 2 to 10 players with a code and invite link', 'Saboteur mode and co-op mode', '26 missions, 13 kinds of mini-game and two-person team missions', 'Six sabotages, meetings with chat and voting', 'Build your own 3D character', 'Keyboard, touch and game controller'],
     url: 'https://chris2pr.com/fun-games-with-friends/games/last-station/',
     urlLabel: 'Play on Fun Games With Friends',
     featured: true,
