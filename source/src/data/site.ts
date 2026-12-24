@@ -8,7 +8,7 @@ export const person = {
   display: 'KRISHNA SAPKOTA',
   initials: 'KS',
   age: 19,
-  tagline: ['Student', 'Creator', 'Entrepreneur'],
+  tagline: ['Student', 'Web & Game Developer', 'Vibe Coder'],
   roles: ['Game Developer', 'Software Developer', 'Web Developer', 'Content Creator', 'Student'],
   statement: 'Turning imagination into digital reality.',
   support: 'Exploring technology, creating digital experiences, and building ideas into reality.',
@@ -23,11 +23,14 @@ export const person = {
 }
 
 // Social links: paste your real profile URLs. Links left empty ('') are hidden automatically.
-export const socials: { name: 'YouTube' | 'Instagram' | 'Facebook' | 'GitHub'; url: string }[] = [
-  { name: 'YouTube', url: '' },
-  { name: 'Instagram', url: '' },
-  { name: 'Facebook', url: '' },
-  { name: 'GitHub', url: '' },
+export const socials: { name: string; url: string }[] = [
+  { name: 'Facebook', url: 'https://www.facebook.com/share/14zPyXD6p38/' },
+  { name: 'Instagram', url: 'https://www.instagram.com/chris2pra' },
+  { name: 'Discord', url: 'https://discord.gg/Qhhu4caHb' },
+  { name: 'YouTube', url: 'https://www.youtube.com/@chrisexplainedwrong' },
+  { name: 'WhatsApp', url: 'https://wa.me/9779845354121' },
+  { name: 'TikTok', url: 'https://www.tiktok.com/@_chris2pher_' },
+  { name: 'GitHub', url: 'https://github.com/TheChris2pher' },
 ]
 
 export const areas = [
