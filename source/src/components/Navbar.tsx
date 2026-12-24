@@ -5,7 +5,7 @@ import { person } from '../data/site'
 import { useTheme } from '../hooks/env'
 
 // Fun Games With Friends, shown as an extra link in the menu.
-const GAMES_URL = 'https://chris2pr.com/'
+const GAMES_URL = 'https://chris2pr.com/fun-games-with-friends/'
 const LINKS = [{ id: 'home', label: 'Home' }, { id: 'about', label: 'About' }, { id: 'work', label: 'Projects' }, { id: 'skills', label: 'Skills' }, { id: 'contact', label: 'Contact' }]
 // Sections that belong to a nav item (for the active indicator).
 const OWNER: Record<string, string> = { home: 'home', about: 'about', create: 'about', work: 'work', achievements: 'work', skills: 'skills', process: 'skills', contact: 'contact' }
