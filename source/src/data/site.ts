@@ -224,7 +224,7 @@ export const projects: Project[] = [
     description: 'A co-op stealth heist for 1 to 4 friends, played through a third-person camera you can turn. Each player takes a role: the Hacker shuts off lasers and cameras, the Safecracker opens locked doors and the vault, the Lookout lures guards away with noisemakers and the Runner carries the most loot. Four jobs, from a night museum to a jewel tower, get harder and pay more, and solo players can switch between all four crew members.',
     status: 'Live · playable in the browser',
     tech: ['JavaScript', 'Three.js', 'WebGL', 'Node.js', 'WebSocket', 'HTML', 'CSS'],
-    features: ['Online crews of 1 to 4 players with a code and invite link', 'Four roles that need each other', 'Four maps from Easy to Expert with bigger rewards', 'Guards with vision cones, sweeping cameras, lasers and an alarm', 'Third-person 3D camera you can turn', 'Solo play: switch to any crew member with 1 to 4 or a tap', 'Pause menu with resume, restart and quit', 'Keyboard and mouse, touch and game controller'],
+    features: ['Online crews of 1 to 4 players with a code and invite link', 'Four roles that need each other', 'Four maps from Easy to Expert with bigger rewards', 'Minimap, goal marker and a how-to card', 'Free caught teammates, then drive away together in the van', 'Solo play: switch to any crew member with 1 to 4 or a tap', 'Pause menu with resume, restart and quit', 'Keyboard and mouse, touch and game controller'],
     url: 'https://chris2pr.com/fun-games-with-friends/games/heist-crew/',
     urlLabel: 'Play on Fun Games With Friends',
     featured: true,
@@ -232,7 +232,7 @@ export const projects: Project[] = [
     thumb: 'images/heist-crew-thumb.webp',
     type: 'Game',
     screenshots: [
-      { src: 'images/heist-crew-museum.webp', caption: 'Sneaking into the Night Museum past a guard — in-game capture' },
+      { src: 'images/heist-crew-museum.webp', caption: 'The Night Museum, with the minimap and the next step for each role — in-game capture' },
       { src: 'images/heist-crew-casino.webp', caption: 'The Royal Casino floor and the getaway van — in-game capture' },
       { src: 'images/heist-crew-plan.webp', caption: 'Plan the heist: pick a job and a role — in-game capture' },
     ],
