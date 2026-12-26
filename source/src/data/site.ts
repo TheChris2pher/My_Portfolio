@@ -237,6 +237,26 @@ export const projects: Project[] = [
       { src: 'images/heist-crew-plan.webp', caption: 'Plan the heist: pick a job and a role — in-game capture' },
     ],
   },
+  {
+    id: 'loamline',
+    title: 'LOAMLINE',
+    category: 'Multiplayer 3D Downhill Bike Game',
+    description: 'A downhill mountain-bike game you ride with friends. Every trail is built from the same seed for everyone, so riders share the same corners, kickers and ponds and see each other live with name tags. Hit a kicker to fly, spin and flip in the air, and land straight to build a combo. Three trails each have their own light and look: a golden afternoon, a lantern-lit dusk and a misty dawn. It plays on a keyboard, on a phone with an on-screen stick, or on a game controller with rumble.',
+    status: 'Live · playable in the browser',
+    tech: ['JavaScript', 'Three.js', 'WebGL', 'Node.js', 'WebSocket', 'HTML', 'CSS'],
+    features: ['Ride together online, with crew codes and an invite link', 'Procedural trails with instanced forests, rocks and lanterns', 'Generated PBR textures for dirt, rock, bark and needles', 'Planar reflections on ponds', 'Emission bloom, light shafts through the trees and film-style colour grading', 'Kickers, spins, flips and a combo multiplier', 'Landing assist and auto pedal for new riders', 'Keyboard, touch and game controller'],
+    url: 'https://chris2pr.com/fun-games-with-friends/games/loamline/',
+    urlLabel: 'Play on Fun Games With Friends',
+    featured: true,
+    accent: '#ff5a36',
+    thumb: 'images/loamline-thumb.webp',
+    type: 'Game',
+    screenshots: [
+      { src: 'images/loamline-ember.webp', caption: 'Ember Ridge at dusk, with lanterns along the trail — in-game capture' },
+      { src: 'images/loamline-frost.webp', caption: 'A reflecting pond on the misty Frost Hollow trail — in-game capture' },
+      { src: 'images/loamline-menu.webp', caption: 'Pick a trail, your name and a crew code — in-game capture' },
+    ],
+  },
 ]
 
 // Tools: add a name to any group. No skill levels on purpose: these are tools I work with and explore.
