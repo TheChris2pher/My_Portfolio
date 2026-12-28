@@ -258,6 +258,26 @@ export const projects: Project[] = [
       { src: 'images/loamline-menu.webp', caption: 'Pick a trail, your name and a crew code — in-game capture' },
     ],
   },
+  {
+    id: 'sinking-island',
+    title: 'Sinking Island',
+    category: 'Turn-based Survival Board Game',
+    description: 'A dice game where every move changes the board. Players hop across a tropical island, leaving open water behind them. A high roll gives you more choices, but a single well-placed hop can cut off a rival. I built the island and animal pieces with Canvas, added bots that look for escape routes and choke points, and designed the controls for friends passing one phone around.',
+    status: 'Live · playable in the browser',
+    tech: ['JavaScript', 'Canvas 2D', 'Web Audio', 'HTML', 'CSS'],
+    features: ['Solo play against bots or 2 to 8 players sharing one screen','Three board sizes based on player count, with 37, 61 or 91 tiles','Jump across gaps or use Smash to cut off a rival','Optional High Tide mode sinks extra coastal tiles after each round','Touch, mouse and keyboard controls'],
+    url: 'https://chris2pr.com/fun-games-with-friends/games/sinking-island/',
+    urlLabel: 'Play on Fun Games With Friends',
+    featured: true,
+    accent: '#22d3c5',
+    thumb: 'images/sinking-island-thumb.webp',
+    type: 'Game',
+    screenshots: [
+      { src: 'images/sinking-island-board.webp', caption: 'Four rivals and five treasure chests on a fresh island' },
+      { src: 'images/sinking-island-path.webp', caption: 'The fox can reach the glowing tiles in one hop' },
+      { src: 'images/sinking-island-jump.webp', caption: 'Blue tiles show where Jump can take the fox across a gap' },
+    ],
+  },
 ]
 
 // Tools: add a name to any group. No skill levels on purpose: these are tools I work with and explore.
