@@ -278,6 +278,48 @@ export const projects: Project[] = [
       { src: 'images/sinking-island-jump.webp', caption: 'Blue tiles show where Jump can take the fox across a gap' },
     ],
   },
+  {
+    "id": "stickman-blitzknuckle",
+    "title": "Stickman: Blitzknuckle",
+    "category": "Local 2D Fighting Game",
+    "description": "A rooftop duel where both fighters start with the same health and the same moves. I made Expert harder by changing how quickly the CPU reads a kick, guards or counters. Each fighter gets one charge every 15 seconds, so launching a Blast means giving up a Dash until the meter fills again. I built the arena and animated the fighters in Canvas, with controls for two gamepads, a shared keyboard or a touchscreen.",
+    "status": "Live · playable in the browser",
+    "tech": [
+      "JavaScript",
+      "Canvas 2D",
+      "Gamepad API",
+      "Web Audio",
+      "HTML",
+      "CSS"
+    ],
+    "features": [
+      "Solo fights on Easy, Normal, Hard or Expert",
+      "Local two-player matches on a shared screen",
+      "Equal starting health, move damage and charge times for both fighters",
+      "A shared charge for two different super moves",
+      "Gamepad, keyboard and multi-touch controls"
+    ],
+    "url": "https://chris2pr.com/fun-games-with-friends/games/stickman-blitzknuckle/",
+    "urlLabel": "Play on Fun Games With Friends",
+    "featured": true,
+    "accent": "#46f5ff",
+    "thumb": "images/stickman-blitzknuckle-thumb.webp",
+    "type": "Game",
+    "screenshots": [
+      {
+        "src": "images/stickman-blitzknuckle-guard.webp",
+        "caption": "Red lands a kick against Blue’s guard for one point of damage"
+      },
+      {
+        "src": "images/stickman-blitzknuckle-counter.webp",
+        "caption": "Blue connects with a quick punch at close range"
+      },
+      {
+        "src": "images/stickman-blitzknuckle-blast.webp",
+        "caption": "Blue launches an energy blast while Red still has a full charge"
+      }
+    ]
+  },
 ]
 
 // Tools: add a name to any group. No skill levels on purpose: these are tools I work with and explore.
