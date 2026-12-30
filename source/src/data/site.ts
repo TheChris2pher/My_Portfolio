@@ -320,6 +320,47 @@ export const projects: Project[] = [
       }
     ]
   },
+  {
+    "id": "jhapad-jatra",
+    "title": "Jhapad Jatra (झापड जात्रा)",
+    "category": "3D Arcade Fighting Game",
+    "description": "I built a first-person arcade game around four 3D rivals and a choice of three moves. In Time Rush, players have to decide whether to repeat a familiar move or follow the changing gold prompt for a faster recovery. I added guest recovery codes so players can bring their scores to a new device before linking an account.",
+    "status": "Live · playable in the browser",
+    "tech": [
+      "Three.js",
+      "JavaScript",
+      "Gamepad API",
+      "Web Audio",
+      "Cloudflare D1"
+    ],
+    "features": [
+      "Four 3D rivals in a first-person arena",
+      "Solo and Mixed matches from one to three rounds",
+      "Time Rush challenges of 30, 60 or 90 seconds",
+      "Unlimited play with a save after every online KO",
+      "Overall and character leaderboards"
+    ],
+    "url": "https://chris2pr.com/fun-games-with-friends/games/jhapad-jatra/",
+    "urlLabel": "Play on Fun Games With Friends",
+    "featured": true,
+    "accent": "#ffe650",
+    "thumb": "images/jhapad-jatra-cover.webp",
+    "type": "Game",
+    "screenshots": [
+      {
+        "src": "images/jhapad-jatra-cover.webp",
+        "caption": "The four rivals in Jhapad Jatra"
+      },
+      {
+        "src": "images/jhapad-jatra-mixed.webp",
+        "caption": "Mixed mode switches rivals between rounds"
+      },
+      {
+        "src": "images/jhapad-jatra-rush.webp",
+        "caption": "A 60-second Time Rush challenge"
+      }
+    ]
+  },
 ]
 
 // Tools: add a name to any group. No skill levels on purpose: these are tools I work with and explore.
