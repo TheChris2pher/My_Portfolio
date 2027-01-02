@@ -1,11 +1,15 @@
 import { createContext, useContext } from 'react'
-export type Theme = 'dark' | 'light'
-export const ThemeCtx = createContext<{ theme: Theme; toggle: () => void }>({ theme: 'dark', toggle: () => {} })
-export const useTheme = () => useContext(ThemeCtx)
+import type { Route } from '../router'
+import type { Layout } from '../stage/layout'
+
+export type PageProps = { route: Route; layout: Layout; live: boolean }
+export const NavCtx = createContext<{ open: (r: Route, from?: { x: number; y: number }) => void; flare: number }>({ open: () => {}, flare: 0 })
+export const useNav = () => useContext(NavCtx)
+
 let gl: boolean | null = null
 export function hasWebGL() {
   if (gl !== null) return gl
-  try { const c = document.createElement('canvas'); gl = !!(c.getContext('webgl2') || c.getContext('webgl')) } catch { gl = false }
+  try { const c = document.createElement('canvas'); gl = !!c.getContext('webgl2') } catch { gl = false }
   return gl
 }
 export const isTouch = () => typeof matchMedia !== 'undefined' && matchMedia('(pointer: coarse)').matches

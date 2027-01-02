@@ -1,6 +1,6 @@
 // =====================================================================
 //  EDIT THIS FILE to update the website. No other code needs to change.
-//  Images live in /public/images (see README: "Replacing your photo").
+//  Images live in /public/images.
 // =====================================================================
 
 export const person = {
@@ -17,9 +17,15 @@ export const person = {
     "I'm Krishna Sapkota, a creative individual passionate about technology, game development, software development, and digital innovation. I love using AI-powered tools to transform ideas into real games, websites, applications, and other digital experiences. I'm self-taught, continuously learning, experimenting, and building things that bring my imagination to life.",
   identity: 'A creative individual who combines imagination, technology, and AI to build digital experiences.',
   interests: ['Game development', 'Web design', 'AI-assisted creation', 'Realistic 3D in Godot 4', 'Digital content'],
-  photo: 'images/portrait.webp', // replace the file in /public/images (keep the name) or change this path
-  photoAlt: 'Krishna Sapkota in a cap and dark shirt, looking to the side',
   email: 'sapkotakrishna005@gmail.com',
+}
+
+// About page. Short sentences, so it is easy to read.
+export const aboutMe = {
+  hello: "Hi, I'm Krishna.",
+  lead: "I'm 19, a student, and I make games and websites. I taught myself, and I use AI tools to turn what I imagine into something you can open and play.",
+  more: "I'm always learning, trying things and building the next idea. Right now that means multiplayer games in the browser, and realistic 3D in Godot 4.",
+  show: ['achota-drives', 'sinking-island', 'chess'], // ids of the projects pictured on the page
 }
 
 // Social links: paste your real profile URLs. Links left empty ('') are hidden automatically.
@@ -34,14 +40,15 @@ export const socials: { name: string; url: string }[] = [
 ]
 
 export const areas = [
-  { n: '01', title: 'Game Development', text: 'Creating interactive gaming experiences and exploring game mechanics, environments, multiplayer systems, and digital entertainment.' },
-  { n: '02', title: 'Software Development', text: 'Building software concepts and experimenting with technology and AI-assisted development.' },
-  { n: '03', title: 'Web Development', text: 'Creating modern websites, interactive interfaces, and digital experiences.' },
-  { n: '04', title: 'Content Creation', text: 'Creating digital content and developing online communities.' },
-  { n: '05', title: 'Creative Technology', text: 'Exploring innovative tools and technologies to transform ideas into real projects.' },
+  { n: '01', title: 'Games', text: 'Multiplayer and solo games you can play right in the browser.' },
+  { n: '02', title: 'Websites', text: 'Modern websites with something to explore.' },
+  { n: '03', title: 'Software', text: 'Small tools and experiments, built with the help of AI.' },
+  { n: '04', title: 'Content', text: 'Videos, posts and online communities.' },
+  { n: '05', title: 'Creative technology', text: 'New tools, tried out on real projects.' },
 ]
 
-// Projects: add another object to this list to show a new project. "featured" gets the cinematic layout.
+// Projects: add another object at the END of this list to show a new project.
+// Games (type: 'Game') ride on the rim of the chakra. The website (type: 'Website') is its still centre.
 export type Project = {
   id: string; title: string; category: string; description: string; status: string;
   tech: string[]; features: string[]; url?: string; urlLabel?: string; featured?: boolean; accent?: string;
@@ -54,7 +61,7 @@ export const projects: Project[] = [
     id: 'fun-games-with-friends',
     title: 'FUN GAMES WITH FRIENDS',
     category: 'Browser Games Website',
-    description: 'My own website for free browser games, with ACHOTA DRIVES, QuizRush, Cart Rush, Flashlight Hide & Seek, Chess, Doodlemat, Last Station and Heist Crew 3D ready to play. Laid out like a big game portal: a search bar for games by name or genre, a side menu of genres, featured games, scrolling rows of new games, and a page for every game with controls, tips and guides.',
+    description: 'My own website for free browser games. Every game on this chakra is there, ready to play. It is laid out like a big game portal: a search bar for games by name or genre, a side menu of genres, featured games, scrolling rows of new games, and a page for every game with controls, tips and guides.',
     status: 'Live · new games added over time',
     tech: ['HTML', 'CSS', 'JavaScript', 'Three.js', 'Node.js'],
     features: ['Search games by name or genre', 'Side menu with every genre', 'Featured games and scrolling game rows', 'Play games right on the page', 'Guides, FAQ and game pages', 'Add a new game from one list'],
@@ -322,11 +329,15 @@ export const projects: Project[] = [
   },
 ]
 
-// Tools: add a name to any group. No skill levels on purpose: these are tools I work with and explore.
+// Skills page. Each group is a quiver. Project counts are worked out from the "tech" list of every project above,
+// and any technology that is used in a project but missing here gets added to "Also used" by itself.
 export const skills = [
-  { group: 'Development', items: ['JavaScript', 'HTML', 'CSS'] },
-  { group: 'Software & tools', items: ['Visual Studio Code', 'GitHub', 'Godot'] },
+  { group: 'Languages', items: ['JavaScript', 'HTML', 'CSS', 'GLSL shaders'] },
+  { group: 'Servers and multiplayer', items: ['Node.js', 'WebSocket', 'Socket.IO', 'Express'] },
+  { group: '3D and graphics', items: ['Three.js', 'WebGL', 'Canvas', 'Godot'] },
+  { group: 'Browser features', items: ['Web Audio', 'Web Workers', 'Gamepad API'] },
   { group: 'AI tools', items: ['Claude AI', 'ChatGPT'] },
+  { group: 'Workshop', items: ['Visual Studio Code', 'GitHub'] },
 ]
 
 export const process = [
@@ -336,6 +347,3 @@ export const process = [
   { n: '04', title: 'Experiment', text: 'Test, learn, and improve.' },
   { n: '05', title: 'Build', text: 'Transform experiments into complete digital experiences.' },
 ]
-
-// Achievements: add real milestones here, e.g. { year: '2027', title: 'Game jam winner', text: '...' }.
-export const achievements: { year: string; title: string; text: string }[] = []

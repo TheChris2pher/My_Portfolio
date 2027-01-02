@@ -2,19 +2,15 @@
 
 **Imagine it. Build it. Make it real.**
 
-A futuristic 3D portfolio built with React, Vite, TypeScript, Tailwind CSS, Three.js (React Three Fiber + Drei) and Framer Motion.
+A futuristic 3D portfolio built with React, Vite, TypeScript and Three.js.
 
 ## What's inside
-- Cinematic loading screen and animated title reveal
-- 3D hero: chrome sculpture, glowing core, orbit rings, pillars, particles, reflective floor — reacts to the mouse and to scrolling
-- About ("Behind the creation") with your photo (colour on hover, depth parallax)
-- What I Create: 5 disciplines, each with its own morphing 3D object (die, code blocks, globe, play button, infinity knot)
-- ACHOTA DRIVES showcase: promotional 3D car on a neon turntable (clearly labelled as a render) + **real in-game captures**
-- Tools: interactive 3D constellation, synced with a keyboard-friendly list (no fake skill bars)
-- Process timeline that fills as you scroll, Achievements (real milestones only), Contact with copy-email
-- Glass navigation with active-section indicator, dark/light mode (remembered), mobile menu
-- Custom cursor on desktop (off on touch screens), reduced-motion support, WebGL fallback
-- 3D scenes only run while visible (keeps phones cool and fast); SEO + Open Graph tags; favicon
+- **Home**: a realistic 3D Arjuna on pure black. He aims at the mouse, and clicking a target on the right shoots it and opens that page. Gold embers and a turning chakra (with Bhagavad Gita 2.47 round its edge) move behind him.
+- **About**: a clean reading page beside Krishna's peacock feather and flute. The words are in `aboutMe` in `src/data/site.ts`.
+- **Projects**: a rolling chakra. Games ride on the rim, and Fun Games With Friends stays still at the centre. Each project has its own page at `projects.html#<id>`.
+- **Skills**: quivers of arrows. An arrow's length shows how many projects used that tool.
+- **Contact**: Krishna's conch, Panchajanya. Click it to hear it.
+- Works with the keyboard, on phones, with reduced motion, and without WebGL.
 
 ## Run it on your computer
 1. Install **Node.js 20+** from https://nodejs.org (once).
@@ -43,12 +39,7 @@ GitHub Pages updates within a minute or two.
 GitHub Pages setting (one time): **Settings → Pages → Build and deployment → Source: Deploy from a branch → main → / (root)**.
 
 ## Edit your content — one file: `src/data/site.ts`
-Everything you see (name, texts, email, projects, tools, process, achievements, social links) lives there.
-
-### Replace your photograph
-Put your new photo in `public/images/` named **`portrait.webp`** (overwrite the old one).
-Best: a cut-out (transparent or plain background), at least 1000 px tall, `.webp` or `.png`.
-Using another name or format? Change `photo:` in `src/data/site.ts`, e.g. `photo: 'images/me.png'`.
+Almost everything you see (name, texts, email, projects, tools, process, social links) lives there.
 
 ### Change social links
 In `src/data/site.ts` → `socials`, paste your real URLs:
@@ -58,22 +49,12 @@ In `src/data/site.ts` → `socials`, paste your real URLs:
 Links left as `''` are hidden automatically, so the site never shows a broken link.
 
 ### Add a new project
-1. Put screenshots in `public/images/` (e.g. `myproject-1.webp`).
-2. In `src/data/site.ts` → `projects`, add an object:
-```ts
-{
-  id: 'my-project', title: 'MY PROJECT', category: 'Web App',
-  description: 'What it is in one or two sentences.',
-  status: 'Live', tech: ['HTML', 'CSS', 'JavaScript'], features: ['Feature one', 'Feature two'],
-  url: 'https://link-to-it.com', urlLabel: 'Open project',
-  screenshots: [{ src: 'images/myproject-1.webp', caption: 'Home screen' }],
-},
-```
-Without `featured: true` it appears as a card below ACHOTA DRIVES; with it, it gets the full cinematic layout.
+1. Put screenshots in `public/images/`, plus a 16:9 `thumb` picture for the chakra.
+2. In `src/data/site.ts`, add an object at the **end** of `projects`, like the ones already there.
+   `type: 'Game'` puts it on the rim of the chakra. The one `type: 'Website'` project is the centre.
 
-### Add tools or achievements
-- Tools: add a name to a group in `skills` (or add a new group) — the 3D constellation updates itself.
-- Achievements: add `{ year: '2027', title: 'Game jam winner', text: 'What happened.' }` to `achievements`.
+### Add tools
+Add a name to a group in `skills`. Project counts are worked out from each project's `tech` list.
 
 ### ACHOTA DRIVES screenshots
 `public/images/achota-*.webp` are real captures from the game. Replace them with your own anytime (same names),
@@ -83,14 +64,11 @@ and update the captions in `projects` if needed. Remember to deploy the latest g
 ## Folder structure
 ```
 src/
-  data/site.ts            ← all your content
-  components/             ← Navbar, LoadingScreen, CustomCursor, Hero, About, WhatICreate, Work,
-                             Achievements, Skills, Process, Contact, Footer, Reveal
-  components/3d/          ← HeroScene, CreateScene, CarScene, SkillsScene, Studio (lighting)
-  hooks/                  ← theme, WebGL check, pointer, in-view
-  index.css               ← design tokens (colours, fonts) for dark + light mode
-public/
-  images/                 ← portrait, game screenshots, social preview (og.jpg)
-  favicon.svg
+  data/site.ts     all your content
+  App.tsx          pages, targets and the page-opening effect
+  pages/           Home, About, Projects, Skills, Contact
+  components/      Chakra, Mandala (behind the archer), Backdrop (embers), Conch, ProjectSheet
+  stage/           the 3D archer: layout.ts (positions), archer.ts, bolt.ts (lightning), gold.ts (jewellery), targets.ts
+  index.css        colours, fonts and layout
+public/arjun/      the archer's body, clothes and skin (MakeHuman assets, public domain CC0)
 ```
-Colours and fonts: edit the variables at the top of `src/index.css` (`--accent` is the electric blue).
